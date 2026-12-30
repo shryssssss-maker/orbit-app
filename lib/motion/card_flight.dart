@@ -287,3 +287,250 @@ class CardRoute<T> extends PageRoute<T> {
     return _CardFlight(route: this, animation: animation);
   }
 }
+
+class _CardFlight extends StatefulWidget {
+  const _CardFlight({required this.route, required this.animation});
+  final CardRoute<dynamic> route;
+  final Animation<double> animation;
+
+  @override
+  State<_CardFlight> createState() => _CardFlightState();
+}
+
+class _CardFlightState extends State<_CardFlight>
+    with SingleTickerProviderStateMixin {
+  final _pageKey = GlobalKey();
+  final _artKey = GlobalKey();
+  final _drag = DismissDrag();
+  late final _settle = AnimationController.unbounded(vsync: this);
+  late CardGeometry _source = widget.route.geometry;
+  late final Widget _page;
+  Offset _settleFrom = Offset.zero;
+  VelocityTracker? _tracker;
+  bool _armed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _settle.addListener(() => _drag.offset = _settleFrom * _settle.value);
+    _page = FlightScope(
+      artKey: _artKey,
+      animation: widget.animation,
+      drag: _drag,
+      child: RepaintBoundary(
+        key: _pageKey,
+        child: Builder(builder: widget.route.pageBuilder),
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    _settle.dispose();
+    _drag.dispose();
+    super.dispose();
+  }
+
+  void _onMove(PointerMoveEvent e) {
+    _tracker?.addPosition(e.timeStamp, e.position);
+    if (_drag.active && !_drag.locked && !_settle.isAnimating) {
+      _drag.offset += Offset(e.delta.dx * 0.7, 0);
+      final past = _drag.offset.dy > _dismissDistance;
+      if (past != _armed) {
+        _armed = past;
+        HapticFeedback.selectionClick();
+      }
+    }
+  }
+
+  static const _dismissDistance = 110.0;
+
+  void _onRelease() {
+    final velocity = _tracker?.getVelocity().pixelsPerSecond ?? Offset.zero;
+    _tracker = null;
+    if (!_drag.active || _drag.locked) return;
+    final o = _drag.offset;
+    final dismiss = (o.dy > _dismissDistance && velocity.dy > -200) ||
+        velocity.dy > 750 ||
+        (o.dy < 40 && (o.dx > 100 || velocity.dx > 750));
+    if (dismiss) {
+      _drag.locked = true;
+      final travel = math.max(
+        160.0, (_source.card.center - (o + _screen.center(Offset.zero))).distance);
+      widget.route.release(-(velocity.distance / travel).clamp(0.0, 6.0));
+    } else {
+      _settleFrom = o;
+      _settle.animateWith(SpringSimulation(
+        SpringDescription.withDurationAndBounce(
+          duration: const Duration(milliseconds: 380), bounce: 0.12),
+        1, 0, 0,
+        snapToEnd: true,
+      ));
+    }
+    _armed = false;
+  }
+
+  Size get _screen => MediaQuery.sizeOf(context);
+
+  Rect _pageArt() {
+    final page = _pageKey.currentContext?.findRenderObject();
+    final art = _artKey.currentContext?.findRenderObject();
+    if (page is RenderBox && art is RenderBox && art.attached && art.hasSize) {
+      return art.localToGlobal(Offset.zero, ancestor: page) & art.size;
+    }
+    return Rect.fromCenter(
+      center: Offset(_screen.width / 2, 170), width: 200, height: 200);
+  }
+
+  static double _band(double t, double from, double to) =>
+      ((t - from) / (to - from)).clamp(0.0, 1.0);
+
+  @override
+  Widget build(BuildContext context) {
+    final route = widget.route;
+    final size = _screen;
+
+    if (MediaQuery.disableAnimationsOf(context)) {
+      return FadeTransition(opacity: widget.animation, child: _page);
+    }
+
+    final cardCopy = route.cardBuilder(
+      context,
+      Opacity(opacity: 0, child: route.art),
+    );
+
+    return Material(
+      type: MaterialType.transparency,
+      child: Listener(
+        onPointerDown: (e) {
+          _settle.stop();
+          _tracker = VelocityTracker.withKind(e.kind)
+            ..addPosition(e.timeStamp, e.position);
+        },
+        onPointerMove: _onMove,
+        onPointerUp: (_) => _onRelease(),
+        onPointerCancel: (_) => _onRelease(),
+        child: AnimatedBuilder(
+          animation: Listenable.merge([widget.animation, _drag]),
+          builder: (context, _) {
+            final t = widget.animation.value;
+            final flying = t < 1;
+            if (flying) _source = route.source.measure() ?? _source;
+
+            final pull = (_drag.offset.distance / 320).clamp(0.0, 1.0);
+            final shrink = 1 - 0.16 * pull;
+            final resting = Rect.fromLTWH(
+              _drag.offset.dx + size.width * (1 - shrink) / 2,
+              _drag.offset.dy * 0.8 + size.height * (1 - shrink) * 0.25,
+              size.width * shrink,
+              size.height * shrink,
+            );
+            final rect = Rect.lerp(_source.card, resting, t)!;
+            final scale = rect.width / size.width;
+            final radius = lerpDouble(
+              route.radius, OrbitRadius.panel * math.min(pull * 5, 1), t)!;
+
+            return Stack(
+              children: [
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: ColoredBox(
+                      color: Color.fromRGBO(0, 0, 0, 0.45 * t * (1 - 0.6 * pull)),
+                    ),
+                  ),
+                ),
+                Positioned.fromRect(
+                  rect: rect,
+                  child: ClipRSuperellipse(
+                    clipBehavior: flying || pull > 0 ? Clip.antiAlias : Clip.none,
+                    borderRadius: BorderRadius.circular(radius),
+                    child: ColoredBox(
+                      color: Color.lerp(route.color, OrbitColors.cream, t)!,
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          Opacity(
+                            opacity: _band(t, 0.12, 0.6),
+                            child: OverflowBox(
+                              alignment: Alignment.topLeft,
+                              minWidth: size.width,
+                              maxWidth: size.width,
+                              minHeight: size.height,
+                              maxHeight: size.height,
+                              child: Transform.scale(
+                                scale: scale,
+                                alignment: Alignment.topLeft,
+                                child: _page,
+                              ),
+                            ),
+                          ),
+                          if (t < 0.3)
+                            IgnorePointer(
+                              child: ExcludeSemantics(
+                                child: Opacity(
+                                  opacity: 1 - _band(t, 0, 0.3),
+                                  child: OverflowBox(
+                                    alignment: Alignment.topLeft,
+                                    minWidth: _source.layoutSize.width,
+                                    maxWidth: _source.layoutSize.width,
+                                    minHeight: _source.layoutSize.height,
+                                    maxHeight: _source.layoutSize.height,
+                                    child: Transform.scale(
+                                      scale: rect.width / _source.layoutSize.width,
+                                      alignment: Alignment.topLeft,
+                                      child: cardCopy,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                if (flying)
+                  Positioned.fromRect(
+                    rect: () {
+                      final a = _pageArt();
+                      return Rect.lerp(
+                        _source.art,
+                        (rect.topLeft + a.topLeft * scale) & (a.size * scale),
+                        t,
+                      )!;
+                    }(),
+                    child: IgnorePointer(
+                      child: DecoratedBox(
+                        decoration: ShapeDecoration(
+                          shape: RoundedSuperellipseBorder(
+                            borderRadius: BorderRadius.circular(
+                              lerpDouble(route.artRadius, OrbitRadius.hero, t)!)),
+                          shadows: [BoxShadow.lerp(null, _artShadow, t)!],
+                        ),
+                        child: ClipRSuperellipse(
+                          borderRadius: BorderRadius.circular(
+                            lerpDouble(route.artRadius, OrbitRadius.hero, t)!),
+                          child: route.art,
+                        ),
+                      ),
+                    ),
+                  ),
+                if (!flying)
+                  Positioned(
+                    left: 0, top: 0, bottom: 0, width: 22,
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.translucent,
+                      onHorizontalDragUpdate: (d) {
+                        if (_drag.locked || _drag.active) return;
+                        _drag.offset = Offset(math.max(d.delta.dx, 0.01), 0);
+                      },
+                    ),
+                  ),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+}

@@ -249,3 +249,40 @@ class _Header extends StatelessWidget {
     ),
   );
 }
+
+class _DayTitle extends StatelessWidget {
+  const _DayTitle({required this.day, required this.onStep});
+  final DateTime day;
+  final ValueChanged<int> onStep;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 14),
+    child: Row(
+      children: [
+        _arrow(LucideIcons.chevronLeft, 'Previous day', -1),
+        Expanded(
+          child: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 200),
+            child: FittedBox(
+              key: ValueKey(day),
+              fit: BoxFit.scaleDown,
+              child: Text(longDate(day), maxLines: 1, style: OrbitText.heading),
+            ),
+          ),
+        ),
+        _arrow(LucideIcons.chevronRight, 'Next day', 1),
+      ],
+    ),
+  );
+
+  Widget _arrow(IconData icon, String label, int step) => Pressable(
+    label: label,
+    scale: 0.85,
+    onTap: () => onStep(step),
+    child: SizedBox(
+      width: 46, height: 40,
+      child: Icon(icon, size: 24, color: OrbitColors.ink),
+    ),
+  );
+}

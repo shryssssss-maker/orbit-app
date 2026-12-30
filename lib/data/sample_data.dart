@@ -1,0 +1,78 @@
+import 'dart:ui';
+
+import 'models.dart';
+
+/// Placeholder content until Firestore is connected. Events are dated relative
+/// to today so the calendar is never empty.
+List<OrbitEvent> sampleEvents(DateTime now) {
+  final today = dayOf(now);
+  DateTime at(int day, int hour, [int minute = 0]) =>
+      DateTime(today.year, today.month, today.day + day, hour, minute);
+
+  return [
+    OrbitEvent(id: 'coffee', title: 'Coffee Cupping 101', start: at(0, 11), end: at(0, 12, 30),
+      venue: 'Campus Coffee Bar', interest: Interest.people, going: 22, price: 99,
+      image: 'coffee.jpg', tint: const Color(0xFF6B4A35),
+      about: 'Taste four roasts side by side and learn what you are actually tasting. No experience needed.'),
+    OrbitEvent(id: 'photo-walk', title: 'Golden Hour Photo Walk', start: at(0, 16, 30), end: at(0, 18, 30),
+      venue: 'Amer Fort', interest: Interest.arts, going: 28, price: 50,
+      tint: const Color(0xFFB5651D),
+      about: 'Two hours of good light and better views. Phones are welcome. Bus leaves from the main gate.'),
+    OrbitEvent(id: 'open-mic', title: 'Acoustic Open Mic', start: at(0, 18, 30), end: at(0, 21),
+      venue: 'Dome Café', interest: Interest.music, going: 86,
+      tint: const Color(0xFF8E2F4F),
+      about: 'Three songs each, one shared guitar. Put your name on the board when you arrive.'),
+    OrbitEvent(id: 'silent-disco', title: 'Silent Disco on the Quad', start: at(0, 21), end: at(0, 23, 30),
+      venue: 'Central Quad', interest: Interest.music, going: 312, price: 149, spotsLeft: 88,
+      image: 'live-music.webp', tint: const Color(0xFF5B1E62), featured: true,
+      about: 'Three channels, three DJs and no noise complaints. Headphones are handed out at the entrance.'),
+    OrbitEvent(id: 'yoga', title: 'Sunrise Yoga on the Lawn', start: at(1, 6, 30), end: at(1, 7, 30),
+      venue: 'Central Lawn', interest: Interest.sport, going: 41,
+      tint: const Color(0xFF4E7A51),
+      about: 'A slow start before classes. Bring a mat or a towel.'),
+    OrbitEvent(id: 'pottery', title: 'Pottery and Chai', start: at(1, 17), end: at(1, 19),
+      venue: 'Fine Arts Block', interest: Interest.arts, going: 18, price: 299, spotsLeft: 6,
+      image: 'creative-workshops.webp', tint: const Color(0xFF7A4B32),
+      about: 'Throw your first bowl and keep it. Clay, firing and chai are included.'),
+    OrbitEvent(id: 'design-jam', title: 'Product Design Jam', start: at(2, 16), end: at(2, 19),
+      venue: 'Studio 4, AB2', interest: Interest.tech, going: 64, spotsLeft: 16,
+      image: 'tech-and-design.webp', tint: const Color(0xFF3C4A5E),
+      about: 'Teams of three redesign one campus service in an afternoon, then show it to the room.'),
+    OrbitEvent(id: 'movie', title: 'Movie Under the Stars', start: at(2, 20, 30), end: at(2, 23),
+      venue: 'Central Lawn', interest: Interest.music, going: 208,
+      tint: const Color(0xFF26315F),
+      about: 'Big screen, blankets and popcorn. The film is picked by vote that morning.'),
+    OrbitEvent(id: 'basketball', title: 'Inter-hostel Basketball Final', start: at(3, 17, 30), end: at(3, 19, 30),
+      venue: 'Sports Complex, Court 2', interest: Interest.sport, going: 263,
+      image: 'campus-sports.webp', tint: const Color(0xFF7A3B22),
+      about: 'The last two hostels standing. Come early for a seat.'),
+    OrbitEvent(id: 'winterfest', title: 'Winterfest Night One', start: at(4, 18, 30), end: at(4, 23),
+      venue: 'Main Ground', interest: Interest.music, going: 1800, price: 499,
+      image: 'campus-fests.webp', tint: const Color(0xFF4A2A63), featured: true,
+      about: 'The first night of the fest. Two stages, food stalls and a late headliner.'),
+    OrbitEvent(id: 'board-games', title: 'Board Game Night', start: at(4, 19, 30), end: at(4, 22),
+      venue: 'Block 3 Commons', interest: Interest.people, going: 47, spotsLeft: 13,
+      image: 'game-nights.webp', tint: const Color(0xFF3F5B4B),
+      about: 'Forty games on the table and someone at each one to teach it.'),
+    OrbitEvent(id: 'ride', title: 'Sunrise Ride to Nahargarh', start: at(6, 5, 30), end: at(6, 9),
+      venue: 'North Gate', interest: Interest.sport, going: 32, spotsLeft: 8, clubId: 'cycling',
+      image: 'cycling.jpg', tint: const Color(0xFF9A5B33),
+      about: 'A steady climb and breakfast at the top. Helmets are a must.'),
+    OrbitEvent(id: 'mixer', title: "Freshers' Mixer", start: at(7, 18), end: at(7, 21),
+      venue: 'Student Plaza', interest: Interest.people, going: 544,
+      image: 'student-life.webp', tint: const Color(0xFF5E4632), featured: true,
+      about: 'Meet the people you will share the next four years with.'),
+    OrbitEvent(id: 'hackathon', title: 'Build for Jaipur: 24h Hackathon', start: at(8, 10), end: at(9, 10),
+      venue: 'Innovation Centre', interest: Interest.tech, going: 214, clubId: 'techideate',
+      image: 'student-clubs.webp', tint: const Color(0xFF274060),
+      about: 'Twenty-four hours, teams of four, and one problem from the city to solve.'),
+    OrbitEvent(id: 'founders', title: 'Founders AMA: Dorm Room to Demo Day', start: at(10, 17), end: at(10, 18, 30),
+      venue: 'Main Auditorium', interest: Interest.people, going: 181, clubId: 'startups',
+      tint: const Color(0xFF2E5E5A),
+      about: 'Three student founders answer anything, including what they got wrong.'),
+    OrbitEvent(id: 'retro', title: 'Retro Bollywood Night', start: at(11, 20), end: at(11, 23),
+      venue: 'Open Air Theatre', interest: Interest.music, going: 618, price: 199,
+      tint: const Color(0xFFA63A2B),
+      about: 'Seventies to nineties, start to finish. Dress for it.'),
+  ];
+}

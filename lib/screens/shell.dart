@@ -117,3 +117,29 @@ class _TabItem extends StatelessWidget {
     );
   }
 }
+
+/// Keeps each tab alive and cross-fades between them.
+class _TabLayer extends StatelessWidget {
+  const _TabLayer({required this.active, required this.child});
+  final bool active;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => IgnorePointer(
+    ignoring: !active,
+    child: ExcludeSemantics(
+      excluding: !active,
+      child: AnimatedOpacity(
+        opacity: active ? 1 : 0,
+        duration: const Duration(milliseconds: 190),
+        curve: Curves.easeOut,
+        child: AnimatedScale(
+          scale: active ? 1 : 0.985,
+          duration: const Duration(milliseconds: 260),
+          curve: Curves.easeOutCubic,
+          child: TickerMode(enabled: active, child: child),
+        ),
+      ),
+    ),
+  );
+}

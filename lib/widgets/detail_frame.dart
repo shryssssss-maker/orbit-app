@@ -37,7 +37,9 @@ class DetailFrame extends StatelessWidget {
     final inset = MediaQuery.paddingOf(context);
     final artSize = (MediaQuery.sizeOf(context).width * 0.612).clamp(200.0, 300.0).roundToDouble();
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: lightStatusIcons,
+      value: ThemeData.estimateBrightnessForColor(tint) == Brightness.dark
+          ? lightStatusIcons
+          : pageStatusIcons,
       child: Material(
         color: OrbitColors.cream,
         child: Stack(

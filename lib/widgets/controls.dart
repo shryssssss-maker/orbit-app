@@ -78,7 +78,7 @@ class OrbitChip extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 12),
         decoration: ShapeDecoration(
           color: selected ? OrbitColors.fill : OrbitColors.surface,
-          shape: squircle(15, side: BorderSide(
+          shape: squircle(OrbitRadius.small, side: BorderSide(
             color: selected ? OrbitColors.fill : OrbitColors.line, width: 1.2)),
         ),
         child: Row(

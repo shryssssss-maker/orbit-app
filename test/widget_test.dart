@@ -62,4 +62,22 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(EventPage), findsNothing);
   });
+
+  testWidgets('pulling the page down closes it, a small pull does not', (tester) async {
+    await _start(tester);
+    await tester.tap(find.text('Coffee Cupping 101'));
+    await tester.pumpAndSettle();
+
+    await tester.timedDragFrom(
+      const Offset(200, 420), const Offset(0, 60), const Duration(milliseconds: 600));
+    await tester.pumpAndSettle();
+    expect(find.byType(EventPage), findsOneWidget);
+    final page = tester.getTopLeft(find.byType(EventPage));
+    expect(page.dx.abs() + page.dy.abs(), lessThan(0.5));
+
+    await tester.timedDragFrom(
+      const Offset(200, 420), const Offset(0, 260), const Duration(milliseconds: 500));
+    await tester.pumpAndSettle();
+    expect(find.byType(EventPage), findsNothing);
+  });
 }

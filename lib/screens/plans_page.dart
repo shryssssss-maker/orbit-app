@@ -36,9 +36,18 @@ class PlansPage extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  RoundIcon(icon: LucideIcons.arrowLeft, label: 'Back',
-                    onTap: () => Navigator.of(context).pop()),
-                  const SizedBox(height: 18),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      RoundIcon(icon: LucideIcons.arrowLeft, label: 'Back',
+                        onTap: () => Navigator.of(context).pop()),
+                      RoundIcon(
+                        icon: OrbitColors.dark.value ? LucideIcons.sun : LucideIcons.moon,
+                        label: OrbitColors.dark.value ? 'Light mode' : 'Dark mode',
+                        onTap: () => OrbitColors.dark.value = !OrbitColors.dark.value),
+                    ],
+                  ),
+                  SizedBox(height: 18),
                   Text('Your plans', style: OrbitText.display),
                 ],
               ),

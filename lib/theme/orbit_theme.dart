@@ -20,19 +20,26 @@ abstract final class Palette {
 
 /// What each colour is for. Dark by default; the switch is in Your plans.
 abstract final class OrbitColors {
-  static const shell = Color(0xFF000000);
-  static const cream = Color(0xFFF4ECE5);
-  static const surface = Color(0xFFFFFFFF);
-  static const ink = Color(0xFF14120F);
+  static final dark = ValueNotifier(true);
+  static Color _pick(Color d, Color l) => dark.value ? d : l;
 
-  /// Selected day, primary button.
-  static const fill = Color(0xFF201E1C);
-  static const ink2 = Color(0xFF736E69);
-  static const ink3 = Color(0xFFA39C96);
-  static const line = Color(0xFFEDEAE7);
-  static const grabber = Color(0xFFDDD3CB);
-  static const tabIdle = Color(0xFF9A9A9A);
-  static const green = Color(0xFF138A12);
+  static const shell = Palette.ink;
+  static Color get page => _pick(Palette.ink, Palette.paper);
+  static Color get surface => _pick(Palette.night, const Color(0xFFFFFFFF));
+  static Color get line => _pick(Palette.graphite, const Color(0xFFE7E7E4));
+  static Color get text => _pick(Palette.paper, Palette.ink);
+  static Color get text2 => _pick(Palette.mist, const Color(0xFF5F5F68));
+  static Color get text3 => _pick(const Color(0xFF63636D), Palette.mist);
+  static Color get grabber => _pick(const Color(0xFF4A4A55), const Color(0xFFD3D3D0));
+
+  /// Primary buttons, the selected day, selected chips.
+  static const fill = Palette.volt;
+  static const onFill = Palette.ink;
+
+  /// Accent for text and small marks, readable in both modes.
+  static Color get accent => _pick(Palette.volt, Palette.voltDeep);
+  static Color get tea => _pick(Palette.plasma, Palette.plasmaDeep);
+  static const tabIdle = Palette.mist;
 }
 
 abstract final class OrbitText {

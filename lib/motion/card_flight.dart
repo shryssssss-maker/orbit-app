@@ -25,7 +25,7 @@ class CardSource extends StatefulWidget {
     required this.label,
     this.radius = OrbitRadius.card,
     this.artRadius = OrbitRadius.art,
-    this.color = OrbitColors.surface,
+    this.color,
   });
 
   final Widget art;
@@ -34,7 +34,7 @@ class CardSource extends StatefulWidget {
   final String label;
   final double radius;
   final double artRadius;
-  final Color color;
+  final Color? color;
 
   @override
   State<CardSource> createState() => CardSourceState();
@@ -223,7 +223,7 @@ class CardRoute<T> extends PageRoute<T> {
       pageBuilder = source.widget.page,
       radius = source.widget.radius,
       artRadius = source.widget.artRadius,
-      color = source.widget.color;
+      color = source.widget.color ?? OrbitColors.surface;
 
   final CardSourceState source;
   final CardGeometry geometry;

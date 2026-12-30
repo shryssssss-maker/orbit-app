@@ -408,7 +408,7 @@ class _MonthStrip extends StatelessWidget {
                       ? const SizedBox()
                       : Transform.scale(scale: math.max(0, 0.6 + 0.4 * v),
                           child: Opacity(opacity: v.clamp(0, 1), child: child)),
-                  child: const DecoratedBox(
+                  child: DecoratedBox(
                     decoration: BoxDecoration(
                       color: OrbitColors.fill, shape: BoxShape.circle)),
                 ),
@@ -419,9 +419,9 @@ class _MonthStrip extends StatelessWidget {
                       style: OrbitText.heading.copyWith(
                         fontSize: 19,
                         color: selected
-                            ? Colors.white
+                            ? OrbitColors.onFill
                             : d.month == day.month || inSelectedWeek
-                                ? OrbitColors.ink : OrbitColors.ink3)),
+                                ? OrbitColors.text : OrbitColors.text3)),
                   ),
               ],
             ),

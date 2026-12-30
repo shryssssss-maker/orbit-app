@@ -108,7 +108,7 @@ class EventPage extends ConsumerWidget {
                 Container(
                   width: 34, height: 34,
                   decoration: ShapeDecoration(
-                    shape: squircle(12, side: const BorderSide(color: OrbitColors.line))),
+                    shape: squircle(OrbitRadius.small, side: const BorderSide(color: OrbitColors.line))),
                   child: const Icon(OrbitIcons.directions, size: 19, color: OrbitColors.ink),
                 ),
               ],

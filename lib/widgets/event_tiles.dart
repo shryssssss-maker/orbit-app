@@ -151,3 +151,41 @@ class EventRow extends ConsumerWidget {
     );
   }
 }
+
+/// The tall photo card used in Explore.
+class EventPoster extends ConsumerWidget {
+  const EventPoster(this.event, {super.key});
+  final OrbitEvent event;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final now = ref.watch(nowProvider);
+    return CardSource(
+      art: EventArt(event),
+      artRadius: OrbitRadius.hero,
+      color: OrbitColors.cream,
+      label: '${event.title}, ${whenLabel(event, now)}',
+      page: (_) => EventPage(event: event),
+      builder: (context, art) => ColoredBox(
+        color: OrbitColors.cream,
+        child: SizedBox(
+          width: 216,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(width: 216, height: 216, child: art),
+              const SizedBox(height: 10),
+              Text(event.title, style: OrbitText.row,
+                maxLines: 1, overflow: TextOverflow.ellipsis),
+              const SizedBox(height: 3),
+              MetaLine([
+                (OrbitIcons.date, whenLabel(event, now)),
+                (OrbitIcons.going, event.goingLabel),
+              ]),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

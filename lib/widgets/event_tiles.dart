@@ -200,7 +200,7 @@ class ClubRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) => CardSource(
     art: ClubArt(club),
-    artRadius: 17,
+    artRadius: OrbitRadius.tile,
     label: '${club.name}, ${club.members} members',
     page: (_) => ClubPage(club: club),
     builder: (context, art) => OrbitCard(

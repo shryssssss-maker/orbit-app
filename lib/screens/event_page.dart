@@ -125,7 +125,8 @@ class EventPage extends ConsumerWidget {
               if (event.spotsLeft != null) ...[
                 const SizedBox(height: 12),
                 Text('${event.spotsLeft} spots left',
-                  style: OrbitText.label.copyWith(color: OrbitColors.green)),
+                  style: OrbitText.label.copyWith(
+                    color: event.fewLeft ? Palette.warning : OrbitColors.text2)),
               ],
             ],
           ),

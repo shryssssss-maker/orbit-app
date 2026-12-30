@@ -106,3 +106,28 @@ class _ClubPageState extends ConsumerState<ClubPage> {
     );
   }
 }
+
+class _Action extends StatelessWidget {
+  const _Action({required this.icon, required this.label, required this.onTap});
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Expanded(
+    child: Pressable(
+      onTap: onTap,
+      child: OrbitCard(
+        radius: 22,
+        padding: const EdgeInsets.symmetric(vertical: 10),
+        child: Column(
+          children: [
+            Icon(icon, size: 20, color: OrbitColors.ink),
+            const SizedBox(height: 4),
+            Text(label, style: OrbitText.label.copyWith(fontSize: 14.5)),
+          ],
+        ),
+      ),
+    ),
+  );
+}

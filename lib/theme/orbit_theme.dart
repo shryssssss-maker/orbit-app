@@ -48,7 +48,7 @@ abstract final class OrbitText {
 /// Measured from the reference screens, in points.
 abstract final class OrbitRadius {
   static const panel = 20.0;
-  static const card = 30.0;
+  static const card = 14.0;
   static const art = 20.0;
   static const hero = 16.0;
   static const button = 18.0;

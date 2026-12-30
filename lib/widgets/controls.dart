@@ -20,7 +20,7 @@ class OrbitCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => DecoratedBox(
     decoration: ShapeDecoration(
-      color: OrbitColors.surface, shape: squircle(radius)),
+      color: OrbitColors.surface, shape: squircle(radius, side: hairline)),
     child: Padding(padding: padding, child: child),
   );
 }

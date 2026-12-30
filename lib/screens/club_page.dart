@@ -118,7 +118,7 @@ class _Action extends StatelessWidget {
     child: Pressable(
       onTap: onTap,
       child: OrbitCard(
-        radius: 22,
+        radius: OrbitRadius.button,
         padding: const EdgeInsets.symmetric(vertical: 10),
         child: Column(
           children: [

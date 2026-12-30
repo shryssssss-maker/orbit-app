@@ -81,3 +81,73 @@ class _FlamePainter extends CustomPainter {
   @override
   bool shouldRepaint(_FlamePainter old) => false;
 }
+
+class EventRow extends ConsumerWidget {
+  const EventRow(
+    this.event, {super.key, this.boxed = false, this.showHost = true, this.showDay = true});
+
+  /// Off where the day is already in the heading and space is tight.
+  final bool showDay;
+  final bool showHost;
+  final OrbitEvent event;
+
+  /// On cream pages rows sit on their own white card.
+  final bool boxed;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final now = ref.watch(nowProvider);
+    final club = ref.watch(clubsProvider).where((c) => c.id == event.clubId).firstOrNull;
+    return CardSource(
+      art: EventArt(event),
+      label: '${event.title}, ${whenLabel(event, now)}, ${event.venue}',
+      page: (_) => EventPage(event: event),
+      builder: (context, art) => ColoredBox(
+        color: boxed ? Colors.transparent : OrbitColors.surface,
+        child: DecoratedBox(
+          decoration: ShapeDecoration(
+            color: OrbitColors.surface, shape: squircle(OrbitRadius.card)),
+          child: Padding(
+            padding: boxed
+                ? const EdgeInsets.all(12)
+                : const EdgeInsets.symmetric(horizontal: OrbitSpace.edge, vertical: 8),
+            child: Row(
+              children: [
+                SizedBox.square(dimension: OrbitSpace.thumb, child: art),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(event.title, style: OrbitText.row,
+                        maxLines: 1, overflow: TextOverflow.ellipsis),
+                      const SizedBox(height: 3),
+                      MetaLine([
+                        (OrbitIcons.date,
+                          showDay ? whenLabel(event, now) : timeLabel(event.start)),
+                        (OrbitIcons.going, event.goingLabel),
+                        (OrbitIcons.place, event.venue),
+                      ]),
+                      if (club != null && showHost) ...[
+                        const SizedBox(height: 6),
+                        Row(
+                          children: [
+                            ClipOval(child: SizedBox.square(
+                              dimension: 16, child: ClubArt(club))),
+                            const SizedBox(width: 6),
+                            Flexible(child: Text(club.name, style: OrbitText.meta,
+                              maxLines: 1, overflow: TextOverflow.ellipsis)),
+                          ],
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

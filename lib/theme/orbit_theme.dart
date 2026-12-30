@@ -78,3 +78,16 @@ const lightStatusIcons = SystemUiOverlayStyle(
   systemNavigationBarColor: OrbitColors.cream,
   systemNavigationBarIconBrightness: Brightness.dark,
 );
+
+ThemeData orbitTheme() => ThemeData(
+  fontFamily: 'Inter',
+  brightness: Brightness.light,
+  scaffoldBackgroundColor: OrbitColors.shell,
+  splashFactory: NoSplash.splashFactory,
+  highlightColor: Colors.transparent,
+  colorScheme: ColorScheme.fromSeed(
+    seedColor: OrbitColors.ink,
+    primary: OrbitColors.ink,
+    surface: OrbitColors.surface,
+  ),
+);

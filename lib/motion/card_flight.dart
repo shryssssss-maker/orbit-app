@@ -97,3 +97,30 @@ class CardSourceState extends State<CardSource> {
     );
   }
 }
+
+/// How far the open page has been pulled away from its resting place.
+class DismissDrag extends ChangeNotifier {
+  Offset _offset = Offset.zero;
+  bool locked = false;
+
+  Offset get offset => _offset;
+  bool get active => _offset != Offset.zero;
+
+  set offset(Offset value) {
+    if (value == _offset) return;
+    _offset = value;
+    notifyListeners();
+  }
+
+  /// Takes vertical finger movement and returns what the scroll view may use.
+  double consume(double dy) {
+    if (locked) return 0;
+    final next = _offset.dy + dy;
+    if (next <= 0) {
+      offset = Offset.zero;
+      return next;
+    }
+    offset = Offset(_offset.dx, next);
+    return 0;
+  }
+}

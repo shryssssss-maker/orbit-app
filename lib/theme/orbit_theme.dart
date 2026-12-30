@@ -1,6 +1,24 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// The Orbit Alt palette, exactly as specified.
+abstract final class Palette {
+  static const ink = Color(0xFF0B0B0F);
+  static const night = Color(0xFF17171D);
+  static const graphite = Color(0xFF2A2A33);
+  static const mist = Color(0xFF8A8A94);
+  static const paper = Color(0xFFFAFAF7);
+  static const volt = Color(0xFFD4FF3A);
+  static const voltDeep = Color(0xFF4D6600);
+  static const plasma = Color(0xFF8B5CF6);
+  static const plasmaDeep = Color(0xFF6D28D9);
+  static const success = Color(0xFF22C55E);
+  static const warning = Color(0xFFF5A524);
+  static const error = Color(0xFFF04438);
+  static const info = Color(0xFF3B82F6);
+}
+
+/// What each colour is for. Dark by default; the switch is in Your plans.
 abstract final class OrbitColors {
   static const shell = Color(0xFF000000);
   static const cream = Color(0xFFF4ECE5);

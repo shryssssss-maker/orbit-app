@@ -189,3 +189,47 @@ class EventPoster extends ConsumerWidget {
     );
   }
 }
+
+class ClubRow extends StatelessWidget {
+  const ClubRow(this.club, {super.key, this.caption});
+  final Club club;
+  final String? caption;
+
+  @override
+  Widget build(BuildContext context) => CardSource(
+    art: ClubArt(club),
+    artRadius: 17,
+    label: '${club.name}, ${club.members} members',
+    page: (_) => ClubPage(club: club),
+    builder: (context, art) => OrbitCard(
+      padding: const EdgeInsets.fromLTRB(12, 11, 14, 11),
+      child: Row(
+        children: [
+          SizedBox.square(dimension: 54, child: art),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Flexible(child: Text(club.name, style: OrbitText.row,
+                      maxLines: 1, overflow: TextOverflow.ellipsis)),
+                    if (club.official) ...[
+                      const SizedBox(width: 5),
+                      const Icon(LucideIcons.badgeCheck, size: 16, color: OrbitColors.ink),
+                    ],
+                  ],
+                ),
+                const SizedBox(height: 4),
+                Text(caption ?? '${club.category} · ${club.members} members',
+                  style: OrbitText.meta, maxLines: 1, overflow: TextOverflow.ellipsis),
+              ],
+            ),
+          ),
+          const Icon(LucideIcons.chevronRight, size: 18, color: OrbitColors.ink3),
+        ],
+      ),
+    ),
+  );
+}

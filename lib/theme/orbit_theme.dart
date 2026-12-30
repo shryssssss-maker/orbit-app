@@ -53,3 +53,12 @@ abstract final class OrbitRadius {
   static const hero = 30.0;
   static const button = 18.0;
 }
+
+abstract final class OrbitSpace {
+  /// Left and right edge of headers, rows and body text.
+  static const edge = 18.0;
+
+  /// Left and right edge of white cards on cream, and the gap between them.
+  static const card = 8.0;
+  static const thumb = 72.0;
+}

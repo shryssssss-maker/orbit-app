@@ -44,7 +44,7 @@ class _ShellState extends State<Shell> {
   Widget build(BuildContext context) {
     final bottom = MediaQuery.paddingOf(context).bottom;
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: darkStatusIcons,
+      value: pageStatusIcons,
       child: Scaffold(
         backgroundColor: OrbitColors.shell,
         resizeToAvoidBottomInset: false,
@@ -52,10 +52,12 @@ class _ShellState extends State<Shell> {
           children: [
             Expanded(
               child: ClipRSuperellipse(
-                borderRadius: const BorderRadius.vertical(
+                borderRadius: BorderRadius.vertical(
                   bottom: Radius.circular(OrbitRadius.panel)),
-                child: ColoredBox(
-                  color: OrbitColors.cream,
+                child: Container(
+                  color: OrbitColors.page,
+                  // The curve stays readable when the page is as dark as the bar.
+                  foregroundDecoration: ShapeDecoration(shape: _PanelEdge(hairline)),
                   child: Stack(
                     fit: StackFit.expand,
                     children: [
@@ -142,4 +144,39 @@ class _TabLayer extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// Only the bottom curve of the panel, fading out as it climbs the sides.
+class _PanelEdge extends ShapeBorder {
+  const _PanelEdge(this.side);
+  final BorderSide side;
+
+  @override
+  EdgeInsetsGeometry get dimensions => EdgeInsets.zero;
+  @override
+  Path getInnerPath(Rect rect, {TextDirection? textDirection}) => Path()..addRect(rect);
+  @override
+  Path getOuterPath(Rect rect, {TextDirection? textDirection}) => Path()..addRect(rect);
+  @override
+  ShapeBorder scale(double t) => _PanelEdge(side.scale(t));
+
+  @override
+  void paint(Canvas canvas, Rect rect, {TextDirection? textDirection}) {
+    const r = OrbitRadius.panel;
+    final band = Rect.fromLTRB(rect.left, rect.bottom - r, rect.right, rect.bottom);
+    canvas.save();
+    canvas.clipRect(band);
+    canvas.drawRSuperellipse(
+      RSuperellipse.fromRectAndCorners(
+        rect.deflate(0.6),
+        bottomLeft: const Radius.circular(r), bottomRight: const Radius.circular(r)),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.2
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter, end: Alignment.bottomCenter,
+          colors: [side.color.withValues(alpha: 0), side.color],
+        ).createShader(band));
+    canvas.restore();
+  }
 }

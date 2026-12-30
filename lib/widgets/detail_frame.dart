@@ -41,7 +41,7 @@ class DetailFrame extends StatelessWidget {
           ? lightStatusIcons
           : pageStatusIcons,
       child: Material(
-        color: OrbitColors.cream,
+        color: OrbitColors.page,
         child: Stack(
           children: [
             CustomScrollView(
@@ -106,11 +106,13 @@ class DetailFrame extends StatelessWidget {
               Positioned(
                 left: 0, right: 0, bottom: 0,
                 child: DecoratedBox(
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     gradient: LinearGradient(
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
-                      colors: [Color(0x00F4ECE5), Color(0xF2F4ECE5)],
+                      colors: [
+                        OrbitColors.page.withValues(alpha: 0),
+                        OrbitColors.page.withValues(alpha: 0.94)],
                     ),
                   ),
                   child: Padding(
@@ -142,7 +144,7 @@ class _Backdrop extends StatelessWidget {
         ColoredBox(color: tint),
         if (photo != null)
           Opacity(
-            opacity: 0.5,
+            opacity: 0.62,
             child: Image.asset(
               'assets/images/$photo',
               cacheWidth: 7,
@@ -154,14 +156,14 @@ class _Backdrop extends StatelessWidget {
             ),
           ),
         // One point taller than the wash, so no edge of it shows underneath.
-        const Positioned(top: 0, left: 0, right: 0, bottom: -1, child: DecoratedBox(
+        Positioned(top: 0, left: 0, right: 0, bottom: -1, child: DecoratedBox(
           decoration: BoxDecoration(
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
               colors: [
-                Color(0x00F4ECE5), Color(0x14F4ECE5), Color(0x80F4ECE5),
-                Color(0xE0F4ECE5), OrbitColors.cream,
+                for (final a in [0.0, 0.12, 0.55, 0.9, 1.0])
+                  OrbitColors.page.withValues(alpha: a),
               ],
               stops: [0, 0.42, 0.68, 0.86, 0.985],
             ),

@@ -196,7 +196,7 @@ class _MenuRoute extends PopupRoute<void> {
                 color: OrbitColors.surface,
                 elevation: 18,
                 shadowColor: Colors.black45,
-                shape: squircle(20),
+                shape: squircle(OrbitRadius.card),
                 clipBehavior: Clip.antiAlias,
                 child: IntrinsicWidth(
                   child: Column(

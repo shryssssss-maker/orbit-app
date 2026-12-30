@@ -16,3 +16,31 @@ abstract final class OrbitColors {
   static const tabIdle = Color(0xFF9A9A9A);
   static const green = Color(0xFF138A12);
 }
+
+abstract final class OrbitText {
+  static const _base = TextStyle(
+    fontFamily: 'Inter',
+    color: OrbitColors.ink,
+    decoration: TextDecoration.none,
+    leadingDistribution: TextLeadingDistribution.even,
+  );
+
+  static final display = _base.copyWith(
+    fontSize: 32, height: 1.12, letterSpacing: -1.0, fontWeight: FontWeight.w700);
+  static final title = _base.copyWith(
+    fontSize: 28, height: 1.15, letterSpacing: -0.95, fontWeight: FontWeight.w700);
+  static final heading = _base.copyWith(
+    fontSize: 19.5, height: 1.25, letterSpacing: -0.5, fontWeight: FontWeight.w600);
+  static final row = _base.copyWith(
+    fontSize: 15.5, height: 1.25, letterSpacing: -0.35, fontWeight: FontWeight.w600);
+  static final body = _base.copyWith(
+    fontSize: 15, height: 1.3, letterSpacing: -0.25, fontWeight: FontWeight.w500,
+    color: OrbitColors.ink2);
+  static final meta = _base.copyWith(
+    fontSize: 13, height: 1.25, letterSpacing: -0.2, fontWeight: FontWeight.w500,
+    color: OrbitColors.ink2);
+  static final label = _base.copyWith(
+    fontSize: 15, height: 1.2, letterSpacing: -0.3, fontWeight: FontWeight.w600);
+  static final tab = _base.copyWith(
+    fontSize: 11.5, height: 1.2, letterSpacing: -0.1, fontWeight: FontWeight.w600);
+}

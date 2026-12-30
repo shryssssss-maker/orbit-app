@@ -90,4 +90,18 @@ void main() {
       matching: find.byType(Opacity, skipOffstage: false)));
     expect(hidden.first.opacity, 0);
   });
+
+  testWidgets('interest is remembered in Your plans', (tester) async {
+    await _start(tester);
+    await tester.tap(find.text('Coffee Cupping 101'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Interested'));
+    await tester.pumpAndSettle();
+    expect(find.text("You're interested"), findsOneWidget);
+    await tester.tap(find.bySemanticsLabel('Back'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Your plans'));
+    await tester.pumpAndSettle();
+    expect(find.text('Coffee Cupping 101'), findsOneWidget);
+  });
 }

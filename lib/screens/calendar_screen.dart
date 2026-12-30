@@ -283,7 +283,7 @@ class _DayTitle extends StatelessWidget {
     onTap: () => onStep(step),
     child: SizedBox(
       width: 46, height: 40,
-      child: Icon(icon, size: 24, color: OrbitColors.ink),
+      child: Icon(icon, size: 24, color: OrbitColors.text),
     ),
   );
 }

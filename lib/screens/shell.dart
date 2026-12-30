@@ -95,3 +95,25 @@ class _ShellState extends State<Shell> {
     );
   }
 }
+
+class _TabItem extends StatelessWidget {
+  const _TabItem({required this.label, required this.icon, required this.on});
+  final String label;
+  final IconData icon;
+  final bool on;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = on ? Colors.white : OrbitColors.tabIdle;
+    return Column(
+      children: [
+        const SizedBox(height: 13),
+        Icon(icon, size: 25, color: color),
+        const SizedBox(height: 5),
+        Text(label, maxLines: 1, softWrap: false, overflow: TextOverflow.visible,
+          style: OrbitText.tab.copyWith(color: color),
+          textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.2)),
+      ],
+    );
+  }
+}

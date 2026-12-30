@@ -123,3 +123,49 @@ class DetailFrame extends StatelessWidget {
     );
   }
 }
+
+/// The photo decoded to a handful of pixels and stretched, which gives a soft
+/// wash of its colours without paying for a live blur.
+class _Backdrop extends StatelessWidget {
+  const _Backdrop({required this.tint, this.photo});
+  final Color tint;
+  final String? photo;
+
+  @override
+  Widget build(BuildContext context) => RepaintBoundary(
+    child: Stack(
+      fit: StackFit.expand,
+      clipBehavior: Clip.none,
+      children: [
+        ColoredBox(color: tint),
+        if (photo != null)
+          Opacity(
+            opacity: 0.5,
+            child: Image.asset(
+              'assets/images/$photo',
+              cacheWidth: 7,
+              cacheHeight: 5,
+              fit: BoxFit.fill,
+              filterQuality: FilterQuality.high,
+              gaplessPlayback: true,
+              excludeFromSemantics: true,
+            ),
+          ),
+        // One point taller than the wash, so no edge of it shows underneath.
+        const Positioned(top: 0, left: 0, right: 0, bottom: -1, child: DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Color(0x00F4ECE5), Color(0x14F4ECE5), Color(0x80F4ECE5),
+                Color(0xE0F4ECE5), OrbitColors.cream,
+              ],
+              stops: [0, 0.42, 0.68, 0.86, 0.985],
+            ),
+          ),
+        )),
+      ],
+    ),
+  );
+}

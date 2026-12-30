@@ -123,4 +123,13 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Cycling Gang'), findsWidgets);
   });
+
+  testWidgets('no overflow on a small phone with large text', (tester) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 1.4;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await _start(tester, size: const Size(340, 640));
+    await tester.tap(find.text('Coffee Cupping 101'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  });
 }

@@ -72,3 +72,13 @@ class OrbitEvent {
   String get goingLabel =>
       going >= 1000 ? '${(going / 1000).toStringAsFixed(1)}k' : '$going';
 }
+
+DateTime dayOf(DateTime d) => DateTime(d.year, d.month, d.day);
+
+/// Whole calendar days, unaffected by clock changes.
+int daysBetween(DateTime a, DateTime b) =>
+    DateTime.utc(b.year, b.month, b.day)
+        .difference(DateTime.utc(a.year, a.month, a.day))
+        .inDays;
+
+DateTime addDays(DateTime d, int n) => DateTime(d.year, d.month, d.day + n);

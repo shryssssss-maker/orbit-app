@@ -53,3 +53,49 @@ class RoundIcon extends StatelessWidget {
     ),
   );
 }
+
+class OrbitChip extends StatelessWidget {
+  const OrbitChip({
+    super.key, required this.label, required this.icon, required this.onTap,
+    this.iconColor, this.count, this.selected = false,
+  });
+  final String label;
+  final IconData icon;
+  final Color? iconColor;
+  final int? count;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final fg = selected ? Colors.white : OrbitColors.ink;
+    return Pressable(
+      onTap: onTap,
+      selected: selected,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 180),
+        height: 32,
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        decoration: ShapeDecoration(
+          color: selected ? OrbitColors.fill : OrbitColors.surface,
+          shape: squircle(15, side: BorderSide(
+            color: selected ? OrbitColors.fill : OrbitColors.line, width: 1.2)),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 16, color: selected ? fg : iconColor ?? fg),
+            const SizedBox(width: 6),
+            Text(label, style: OrbitText.label.copyWith(color: fg, fontSize: 13, letterSpacing: -0.25)),
+            if (count != null) ...[
+              const SizedBox(width: 4),
+              Text('($count)', style: OrbitText.label.copyWith(
+                fontSize: 13, letterSpacing: -0.25, fontWeight: FontWeight.w500,
+                color: selected ? Colors.white70 : OrbitColors.ink2)),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}

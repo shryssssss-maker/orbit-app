@@ -152,3 +152,82 @@ class UnderlineTabs extends StatelessWidget {
     },
   );
 }
+
+/// A menu that grows out of the button that opened it.
+Future<void> showOrbitMenu(
+  BuildContext anchor, List<({IconData icon, String label, VoidCallback onTap})> items,
+) {
+  final box = anchor.findRenderObject()! as RenderBox;
+  final rect = box.localToGlobal(Offset.zero) & box.size;
+  return Navigator.of(anchor, rootNavigator: true).push(_MenuRoute(rect, items));
+}
+
+class _MenuRoute extends PopupRoute<void> {
+  _MenuRoute(this.anchor, this.items);
+  final Rect anchor;
+  final List<({IconData icon, String label, VoidCallback onTap})> items;
+
+  @override
+  Color? get barrierColor => const Color(0x1F000000);
+  @override
+  bool get barrierDismissible => true;
+  @override
+  String? get barrierLabel => 'Close menu';
+  @override
+  Duration get transitionDuration => const Duration(milliseconds: 340);
+  @override
+  Duration get reverseTransitionDuration => const Duration(milliseconds: 180);
+
+  @override
+  Widget buildPage(BuildContext context, Animation<double> animation, Animation<double> _) {
+    final scale = CurvedAnimation(
+      parent: animation, curve: const Cubic(0.2, 1.25, 0.35, 1), reverseCurve: Curves.easeIn);
+    return Stack(
+      children: [
+        Positioned(
+          top: anchor.bottom + 2,
+          right: MediaQuery.sizeOf(context).width - anchor.right + 4,
+          child: FadeTransition(
+            opacity: CurvedAnimation(parent: animation, curve: const Interval(0, 0.45)),
+            child: ScaleTransition(
+              scale: Tween(begin: 0.25, end: 1.0).animate(scale),
+              alignment: Alignment.topRight,
+              child: Material(
+                color: OrbitColors.surface,
+                elevation: 18,
+                shadowColor: Colors.black45,
+                shape: squircle(20),
+                clipBehavior: Clip.antiAlias,
+                child: IntrinsicWidth(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      for (final item in items)
+                        Pressable(
+                          scale: 0.98,
+                          onTap: () {
+                            Navigator.of(context).pop();
+                            item.onTap();
+                          },
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 15),
+                            child: Row(
+                              children: [
+                                Icon(item.icon, size: 18, color: OrbitColors.ink),
+                                const SizedBox(width: 12),
+                                Text(item.label, style: OrbitText.label),
+                              ],
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}

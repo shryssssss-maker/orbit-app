@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/providers.dart';
 import '../theme/orbit_theme.dart';
 import '../widgets/event_tiles.dart';
+import 'tea_page.dart';
 
 class SectionTitle extends StatelessWidget {
   const SectionTitle(this.text, {super.key});
@@ -46,7 +47,11 @@ class ExploreScreen extends ConsumerWidget {
             ],
           ),
         ),
-        for (final (title, official) in const [
+        const SectionTitle('Only on Orbit'),
+        const Padding(
+          padding: EdgeInsets.symmetric(horizontal: OrbitSpace.card),
+          child: TeaCard()),
+        for (final (title, official) in [
           ('Official clubs', true), ('Student communities', false)]) ...[
           SectionTitle(title),
           for (final c in clubs.where((c) => c.official == official))

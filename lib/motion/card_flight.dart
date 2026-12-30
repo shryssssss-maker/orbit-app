@@ -215,3 +215,75 @@ class FlightArt extends StatelessWidget {
     );
   }
 }
+
+class CardRoute<T> extends PageRoute<T> {
+  CardRoute({required this.source, required this.geometry})
+    : art = source.widget.art,
+      cardBuilder = source.widget.builder,
+      pageBuilder = source.widget.page,
+      radius = source.widget.radius,
+      artRadius = source.widget.artRadius,
+      color = source.widget.color;
+
+  final CardSourceState source;
+  final CardGeometry geometry;
+  final Widget art;
+  final Widget Function(BuildContext, Widget) cardBuilder;
+  final WidgetBuilder pageBuilder;
+  final double radius;
+  final double artRadius;
+  final Color color;
+
+  double? _releaseVelocity;
+
+  @override
+  bool get opaque => false;
+  @override
+  bool get maintainState => true;
+  @override
+  Color? get barrierColor => null;
+  @override
+  String? get barrierLabel => null;
+  @override
+  Duration get transitionDuration => const Duration(milliseconds: 460);
+  @override
+  Duration get reverseTransitionDuration => const Duration(milliseconds: 400);
+
+  /// A spring that starts from the current value and speed, so the flight can
+  /// be reversed at any moment without a jump.
+  @override
+  Simulation createSimulation({required bool forward}) {
+    final velocity = forward
+        ? controller!.velocity
+        : _releaseVelocity ?? controller!.velocity;
+    return SpringSimulation(
+      SpringDescription.withDurationAndBounce(
+        duration: forward ? transitionDuration : reverseTransitionDuration,
+      ),
+      controller!.value,
+      forward ? 1 : 0,
+      velocity,
+      snapToEnd: true,
+      tolerance: const Tolerance(distance: 0.0008, velocity: 0.01),
+    );
+  }
+
+  @override
+  void install() {
+    super.install();
+    controller!.addStatusListener((status) {
+      source._setAway(status != AnimationStatus.dismissed);
+    });
+  }
+
+  void release(double velocity) {
+    _releaseVelocity = velocity;
+    navigator?.pop();
+  }
+
+  @override
+  Widget buildPage(BuildContext context, Animation<double> animation,
+      Animation<double> secondaryAnimation) {
+    return _CardFlight(route: this, animation: animation);
+  }
+}

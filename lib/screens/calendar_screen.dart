@@ -407,9 +407,9 @@ class _MonthStrip extends StatelessWidget {
                       ? const SizedBox()
                       : Transform.scale(scale: math.max(0, 0.6 + 0.4 * v),
                           child: Opacity(opacity: v.clamp(0, 1), child: child)),
-                  child: const DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: OrbitColors.fill, shape: BoxShape.circle)),
+                  child: DecoratedBox(
+                    decoration: ShapeDecoration(
+                      color: OrbitColors.fill, shape: squircle(OrbitRadius.control))),
                 ),
                 if (highlight == null || selected)
                   Center(

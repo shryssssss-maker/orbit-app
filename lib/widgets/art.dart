@@ -68,11 +68,11 @@ class _Poster extends StatelessWidget {
             child: Stack(
               children: [
                 Positioned(
-                  right: -46, bottom: -46,
+                  right: -78, bottom: -78,
                   child: Container(
                     width: 150, height: 150,
                     decoration: BoxDecoration(
-                      shape: BoxShape.circle,
+                      borderRadius: BorderRadius.circular(26),
                       border: Border.all(
                         color: light.withValues(alpha: 0.35), width: 20),
                     ),

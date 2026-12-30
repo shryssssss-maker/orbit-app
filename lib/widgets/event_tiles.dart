@@ -132,7 +132,9 @@ class EventRow extends ConsumerWidget {
                         const SizedBox(height: 6),
                         Row(
                           children: [
-                            ClipOval(child: SizedBox.square(
+                            ClipRSuperellipse(
+                              borderRadius: BorderRadius.circular(OrbitRadius.tiny),
+                              child: SizedBox.square(
                               dimension: 16, child: ClubArt(club))),
                             const SizedBox(width: 6),
                             Flexible(child: Text(club.name, style: OrbitText.meta,

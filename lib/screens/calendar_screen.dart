@@ -210,3 +210,42 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen>
     );
   }
 }
+
+class _Header extends StatelessWidget {
+  const _Header({required this.onToday});
+  final VoidCallback onToday;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: OrbitSpace.edge),
+    child: Row(
+      children: [
+        const PlaceTile(size: 40),
+        const SizedBox(width: 11),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('MUJ', style: OrbitText.row.copyWith(fontSize: 16, height: 1.2)),
+              const SizedBox(height: 1),
+              Text('Jaipur, RJ', style: OrbitText.meta),
+            ],
+          ),
+        ),
+        RoundIcon(icon: LucideIcons.calendarDays, label: 'Go to today', onTap: onToday),
+        const SizedBox(width: 8),
+        Pressable(
+          label: 'Your plans',
+          scale: 0.9,
+          onTap: () => openPlans(context),
+          child: Container(
+            width: 40, height: 40,
+            decoration: ShapeDecoration(color: OrbitColors.fill, shape: squircle(15)),
+            padding: const EdgeInsets.all(3),
+            child: Image.asset('assets/images/orbit_logo.png', cacheWidth: 160),
+          ),
+        ),
+      ],
+    ),
+  );
+}

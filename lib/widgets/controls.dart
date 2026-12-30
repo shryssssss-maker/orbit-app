@@ -258,35 +258,36 @@ class EmptyNote extends StatelessWidget {
 
 /// The little street-map tile that stands in for a place.
 class PlaceTile extends StatelessWidget {
-  const PlaceTile({super.key, required this.size, this.color = const Color(0xFFE9E4E0)});
+  const PlaceTile({super.key, required this.size});
   final double size;
-  final Color color;
 
   @override
   Widget build(BuildContext context) => ClipRSuperellipse(
     borderRadius: BorderRadius.circular(size * 0.33),
     child: CustomPaint(
-      painter: _StreetsPainter(color),
+      painter: _StreetsPainter(
+        OrbitColors.dark.value ? Palette.graphite : const Color(0xFFEDEDEA),
+        OrbitColors.dark.value ? Palette.ink : const Color(0xFFFFFFFF)),
       child: SizedBox.square(
         dimension: size,
-        child: Icon(Icons.location_on_rounded, size: size * 0.5, color: OrbitColors.ink),
+        child: Icon(Icons.location_on_rounded, size: size * 0.5, color: OrbitColors.accent),
       ),
     ),
   );
 }
 
 class _StreetsPainter extends CustomPainter {
-  const _StreetsPainter(this.color);
-  final Color color;
+  const _StreetsPainter(this.color, this.road);
+  final Color color, road;
 
   @override
   void paint(Canvas canvas, Size s) {
     canvas.drawRect(Offset.zero & s, Paint()..color = color);
-    final road = Paint()
-      ..color = Colors.white
+    final stroke = Paint()
+      ..color = road
       ..strokeWidth = s.width * 0.07;
     void line(double x1, double y1, double x2, double y2) => canvas.drawLine(
-      Offset(x1 * s.width, y1 * s.height), Offset(x2 * s.width, y2 * s.height), road);
+      Offset(x1 * s.width, y1 * s.height), Offset(x2 * s.width, y2 * s.height), stroke);
     line(0, 0.3, 1, 0.22);
     line(0, 0.74, 1, 0.82);
     line(0.26, 0, 0.2, 1);

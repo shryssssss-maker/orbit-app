@@ -97,12 +97,12 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                       Container(
                         width: 54, height: 54,
                         decoration: ShapeDecoration(
-                          color: i.color.withValues(alpha: 0.12), shape: squircle(17)),
-                        child: Icon(i.icon, size: 24, color: i.color),
+                          color: OrbitColors.page, shape: squircle(17, side: hairline)),
+                        child: Icon(i.icon, size: 24, color: OrbitColors.text),
                       ),
                       const SizedBox(width: 12),
                       Expanded(child: Text(i.label, style: OrbitText.row)),
-                      const Icon(LucideIcons.chevronRight, size: 18, color: OrbitColors.ink3),
+                      Icon(LucideIcons.chevronRight, size: 18, color: OrbitColors.text3),
                     ],
                   ),
                 ),

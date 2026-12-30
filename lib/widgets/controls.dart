@@ -263,7 +263,7 @@ class PlaceTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ClipRSuperellipse(
-    borderRadius: BorderRadius.circular(size * 0.33),
+    borderRadius: BorderRadius.circular(size * 0.18),
     child: CustomPaint(
       painter: _StreetsPainter(color),
       child: SizedBox.square(

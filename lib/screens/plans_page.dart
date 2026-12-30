@@ -24,9 +24,9 @@ class PlansPage extends ConsumerWidget {
     final clubs = ref.watch(clubsProvider).where((c) => joined.contains(c.id)).toList();
     final inset = MediaQuery.paddingOf(context);
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: darkStatusIcons,
+      value: pageStatusIcons,
       child: Material(
-        color: OrbitColors.cream,
+        color: OrbitColors.page,
         child: ListView(
           padding: EdgeInsets.fromLTRB(
             OrbitSpace.card, inset.top + 4, OrbitSpace.card, inset.bottom + 24),

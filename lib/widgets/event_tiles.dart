@@ -37,7 +37,7 @@ class MetaLine extends StatelessWidget {
             padding: EdgeInsets.only(right: size * 0.3),
             child: icon == OrbitIcons.going
                 ? FlameGlyph(size: size * 1.12)
-                : Icon(icon, size: size * 1.12, color: OrbitColors.ink2),
+                : Icon(icon, size: size * 1.12, color: OrbitColors.text2),
           ),
         ),
         TextSpan(text: text),
@@ -56,11 +56,12 @@ class FlameGlyph extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      CustomPaint(size: Size.square(size), painter: const _FlamePainter());
+      CustomPaint(size: Size.square(size), painter: _FlamePainter(OrbitColors.text2));
 }
 
 class _FlamePainter extends CustomPainter {
-  const _FlamePainter();
+  const _FlamePainter(this.color);
+  final Color color;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -74,12 +75,12 @@ class _FlamePainter extends CustomPainter {
         ..cubicTo(7.8, 9, 8.6, 9.9, 9.7, 10.2)
         ..cubicTo(9.4, 7, 10.6, 3.6, 12.8, 1.4)
         ..close(),
-      Paint()..color = OrbitColors.ink2,
+      Paint()..color = color,
     );
   }
 
   @override
-  bool shouldRepaint(_FlamePainter old) => false;
+  bool shouldRepaint(_FlamePainter old) => old.color != color;
 }
 
 class EventRow extends ConsumerWidget {

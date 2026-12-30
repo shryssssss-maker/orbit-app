@@ -286,3 +286,147 @@ class _DayTitle extends StatelessWidget {
     ),
   );
 }
+
+/// One week that opens into the full month without losing its place: the
+/// selected week stays put while the others unfold around it.
+class _MonthStrip extends StatelessWidget {
+  const _MonthStrip({
+    required this.day, required this.events,
+    required this.expansion, required this.rowHeight, required this.onPick,
+  });
+
+  final DateTime day;
+  final List<OrbitEvent> events;
+  final Animation<double> expansion;
+  final double rowHeight;
+  final ValueChanged<DateTime> onPick;
+
+  @override
+  Widget build(BuildContext context) {
+    final first = DateTime(day.year, day.month);
+    final start = addDays(first, 1 - first.weekday);
+    final selectedRow = daysBetween(start, day) ~/ 7;
+    final last = DateTime(day.year, day.month + 1, 0);
+    final rows = daysBetween(start, last) ~/ 7 + 1;
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      child: Column(
+        children: [
+          AnimatedBuilder(
+            animation: expansion,
+            builder: (context, child) => ClipRect(
+              child: Align(
+                alignment: Alignment.topCenter,
+                heightFactor: expansion.value.clamp(0, 1),
+                child: Opacity(opacity: expansion.value.clamp(0, 1), child: child),
+              ),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 14),
+              child: Text(DateFormat('MMMM y').format(day), style: OrbitText.heading),
+            ),
+          ),
+          Row(
+            children: [
+              for (final d in const ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'])
+                Expanded(child: Center(child: Text(d, style: OrbitText.meta))),
+            ],
+          ),
+          const SizedBox(height: 6),
+          GestureDetector(
+            onHorizontalDragEnd: (d) {
+              final v = d.primaryVelocity ?? 0;
+              if (v.abs() > 150) onPick(addDays(day, v < 0 ? 7 : -7));
+            },
+            child: AnimatedBuilder(
+              animation: expansion,
+              builder: (context, child) {
+                final t = expansion.value.clamp(0.0, 1.0);
+                return SizedBox(
+                  height: rowHeight * (1 + (rows - 1) * t),
+                  child: ClipRect(
+                    child: OverflowBox(
+                      alignment: Alignment.topCenter,
+                      maxHeight: rowHeight * rows,
+                      child: Transform.translate(
+                        offset: Offset(0, -selectedRow * rowHeight * (1 - t)),
+                        child: child,
+                      ),
+                    ),
+                  ),
+                );
+              },
+              child: Column(
+                children: [
+                  for (var r = 0; r < rows; r++)
+                    SizedBox(
+                      height: rowHeight,
+                      child: Row(
+                        children: [
+                          for (var c = 0; c < 7; c++)
+                            Expanded(child: _cell(addDays(start, r * 7 + c), r == selectedRow)),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _cell(DateTime d, bool inSelectedWeek) {
+    final selected = d == day;
+    final highlight = events
+        .where((e) => e.featured && e.image != null && dayOf(e.start) == d)
+        .firstOrNull;
+    return Pressable(
+      key: ValueKey(d),
+      scale: 0.88,
+      selected: selected,
+      label: DateFormat('EEEE d MMMM').format(d),
+      onTap: () => onPick(d),
+      child: ExcludeSemantics(
+        child: Center(
+          child: SizedBox.square(
+            dimension: 40,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                if (highlight != null && !selected)
+                  ClipRSuperellipse(
+                    borderRadius: BorderRadius.circular(15),
+                    child: EventArt(highlight)),
+                SingleMotionBuilder(
+                  motion: const CupertinoMotion.snappy(),
+                  value: selected ? 1 : 0,
+                  builder: (context, v, child) => v < 0.02
+                      ? const SizedBox()
+                      : Transform.scale(scale: math.max(0, 0.6 + 0.4 * v),
+                          child: Opacity(opacity: v.clamp(0, 1), child: child)),
+                  child: const DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: OrbitColors.fill, shape: BoxShape.circle)),
+                ),
+                if (highlight == null || selected)
+                  Center(
+                    child: Text('${d.day}',
+                      textScaler: TextScaler.noScaling,
+                      style: OrbitText.heading.copyWith(
+                        fontSize: 19,
+                        color: selected
+                            ? Colors.white
+                            : d.month == day.month || inSelectedWeek
+                                ? OrbitColors.ink : OrbitColors.ink3)),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

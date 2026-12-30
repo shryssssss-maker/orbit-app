@@ -62,3 +62,19 @@ abstract final class OrbitSpace {
   static const card = 8.0;
   static const thumb = 72.0;
 }
+
+const darkStatusIcons = SystemUiOverlayStyle(
+  statusBarColor: Color(0x00000000),
+  statusBarIconBrightness: Brightness.dark,
+  statusBarBrightness: Brightness.light,
+  systemNavigationBarColor: OrbitColors.shell,
+  systemNavigationBarIconBrightness: Brightness.light,
+);
+
+const lightStatusIcons = SystemUiOverlayStyle(
+  statusBarColor: Color(0x00000000),
+  statusBarIconBrightness: Brightness.light,
+  statusBarBrightness: Brightness.dark,
+  systemNavigationBarColor: OrbitColors.cream,
+  systemNavigationBarIconBrightness: Brightness.dark,
+);

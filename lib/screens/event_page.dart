@@ -40,7 +40,7 @@ class EventPage extends ConsumerWidget {
     void share() => SharePlus.instance.share(ShareParams(text: summary));
 
     return DetailFrame(
-      tint: event.tint,
+      tint: event.image != null ? Palette.ink : washFor(posterFor(event.id, featured: event.featured)),
       backdrop: event.image,
       art: EventArt(event),
       title: event.title,

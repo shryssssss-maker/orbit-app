@@ -107,3 +107,7 @@ class _Poster extends StatelessWidget {
     ),
   );
 }
+
+/// The soft colour a poster casts over the top of its page.
+Color washFor(PosterInk look) => Color.lerp(
+  look.back, OrbitColors.page, OrbitColors.dark.value ? 0.72 : 0.3)!;

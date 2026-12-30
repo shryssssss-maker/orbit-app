@@ -36,7 +36,7 @@ class _ClubPageState extends ConsumerState<ClubPage> {
     void copy() => Clipboard.setData(ClipboardData(text: '@${club.handle}'));
 
     return DetailFrame(
-      tint: club.tint,
+      tint: club.image != null ? Palette.ink : washFor(posterFor(club.id)),
       backdrop: club.image,
       art: ClubArt(club),
       title: club.name,

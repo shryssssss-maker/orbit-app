@@ -56,6 +56,7 @@ class _ClubPageState extends ConsumerState<ClubPage> {
             _Action(
               icon: joined ? LucideIcons.check : LucideIcons.plus,
               label: joined ? 'Joined' : 'Join',
+              color: joined ? Palette.success : null,
               onTap: () => ref.read(joinedProvider.notifier).toggle(club.id),
             ),
             const SizedBox(width: 8),
@@ -108,7 +109,9 @@ class _ClubPageState extends ConsumerState<ClubPage> {
 }
 
 class _Action extends StatelessWidget {
-  const _Action({required this.icon, required this.label, required this.onTap});
+  const _Action({
+    required this.icon, required this.label, required this.onTap, this.color});
+  final Color? color;
   final IconData icon;
   final String label;
   final VoidCallback onTap;
@@ -122,8 +125,8 @@ class _Action extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 10),
         child: Column(
           children: [
-            Icon(icon, size: 20, color: OrbitColors.ink),
-            const SizedBox(height: 4),
+            Icon(icon, size: 20, color: color ?? OrbitColors.text),
+            SizedBox(height: 4),
             Text(label, style: OrbitText.label.copyWith(fontSize: 14.5)),
           ],
         ),

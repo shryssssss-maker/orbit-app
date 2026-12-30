@@ -152,3 +152,31 @@ class DismissScrollPhysics extends BouncingScrollPhysics {
     return super.createBallisticSimulation(position, velocity);
   }
 }
+
+class FlightScope extends InheritedWidget {
+  const FlightScope({
+    super.key,
+    required this.artKey,
+    required this.animation,
+    required this.drag,
+    required super.child,
+  });
+
+  final GlobalKey artKey;
+  final Animation<double> animation;
+  final DismissDrag drag;
+
+  static FlightScope? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<FlightScope>();
+
+  static ScrollPhysics physicsOf(BuildContext context) {
+    final scope = maybeOf(context);
+    return scope == null
+        ? const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics())
+        : DismissScrollPhysics(scope.drag);
+  }
+
+  @override
+  bool updateShouldNotify(FlightScope old) =>
+      artKey != old.artKey || animation != old.animation || drag != old.drag;
+}

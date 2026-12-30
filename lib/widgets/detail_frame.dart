@@ -91,7 +91,7 @@ class DetailFrame extends StatelessWidget {
                     color: OrbitColors.surface.withValues(alpha: 0.82),
                     onTap: () => Navigator.of(context).maybePop(),
                   ),
-                  Builder(
+                  if (menu.isNotEmpty) Builder(
                     builder: (anchor) => RoundIcon(
                       icon: LucideIcons.ellipsis,
                       label: 'More',

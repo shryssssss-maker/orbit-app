@@ -19,3 +19,33 @@ abstract final class OrbitIcons {
   static const place = Icons.location_on_rounded;
   static const directions = Icons.near_me_rounded;
 }
+
+class MetaLine extends StatelessWidget {
+  const MetaLine(this.parts, {super.key, this.center = false, this.size = 13});
+  final double size;
+  final List<(IconData, String)> parts;
+  final bool center;
+
+  @override
+  Widget build(BuildContext context) => Text.rich(
+    TextSpan(children: [
+      for (final (i, (icon, text)) in parts.indexed) ...[
+        if (i > 0) const TextSpan(text: '\u2009 · \u2009'),
+        WidgetSpan(
+          alignment: PlaceholderAlignment.middle,
+          child: Padding(
+            padding: EdgeInsets.only(right: size * 0.3),
+            child: icon == OrbitIcons.going
+                ? FlameGlyph(size: size * 1.12)
+                : Icon(icon, size: size * 1.12, color: OrbitColors.ink2),
+          ),
+        ),
+        TextSpan(text: text),
+      ],
+    ]),
+    style: OrbitText.meta.copyWith(fontSize: size),
+    maxLines: center ? 2 : 1,
+    overflow: TextOverflow.ellipsis,
+    textAlign: center ? TextAlign.center : TextAlign.start,
+  );
+}

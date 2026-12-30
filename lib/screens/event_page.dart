@@ -148,9 +148,8 @@ class _InterestedButton extends StatelessWidget {
     child: Container(
       height: 52,
       decoration: ShapeDecoration(
-        color: OrbitColors.fill, shape: squircle(OrbitRadius.button),
-        shadows: const [BoxShadow(
-          color: Color(0x33000000), blurRadius: 16, offset: Offset(0, 6))]),
+        color: on ? OrbitColors.surface : OrbitColors.fill,
+        shape: squircle(OrbitRadius.button, side: on ? hairline : BorderSide.none)),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -164,7 +163,7 @@ class _InterestedButton extends StatelessWidget {
                 child: Icon(
                   on ? Icons.star_rounded : Icons.star_outline_rounded,
                   size: 22,
-                  color: on ? const Color(0xFFFFC94D) : Colors.white),
+                  color: on ? OrbitColors.accent : OrbitColors.onFill),
               ),
             ),
           ),
@@ -172,7 +171,8 @@ class _InterestedButton extends StatelessWidget {
           Flexible(
             child: Text(on ? "You're interested" : 'Interested',
               maxLines: 1, overflow: TextOverflow.ellipsis,
-              style: OrbitText.row.copyWith(color: Colors.white))),
+              style: OrbitText.row.copyWith(
+                color: on ? OrbitColors.text : OrbitColors.onFill))),
         ],
       ),
     ),

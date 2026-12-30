@@ -173,7 +173,6 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen>
             OrbitChip(
               label: i.label,
               icon: i.icon,
-              iconColor: i.color,
               count: upcoming.where((e) => e.interest == i).length,
               selected: _interest == i,
               onTap: () => setState(() => _interest = _interest == i ? null : i),

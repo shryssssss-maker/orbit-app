@@ -135,3 +135,46 @@ class EventPage extends ConsumerWidget {
     );
   }
 }
+
+class _InterestedButton extends StatelessWidget {
+  const _InterestedButton({required this.on, required this.onTap});
+  final bool on;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Pressable(
+    onTap: onTap,
+    selected: on,
+    child: Container(
+      height: 52,
+      decoration: ShapeDecoration(
+        color: OrbitColors.fill, shape: squircle(OrbitRadius.button),
+        shadows: const [BoxShadow(
+          color: Color(0x33000000), blurRadius: 16, offset: Offset(0, 6))]),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          SingleMotionBuilder(
+            motion: const CupertinoMotion.bouncy(),
+            value: on ? 1 : 0,
+            builder: (context, v, _) => Transform.rotate(
+              angle: v * 1.2566,
+              child: Transform.scale(
+                scale: 1 + 0.12 * v,
+                child: Icon(
+                  on ? Icons.star_rounded : Icons.star_outline_rounded,
+                  size: 22,
+                  color: on ? const Color(0xFFFFC94D) : Colors.white),
+              ),
+            ),
+          ),
+          const SizedBox(width: 9),
+          Flexible(
+            child: Text(on ? "You're interested" : 'Interested',
+              maxLines: 1, overflow: TextOverflow.ellipsis,
+              style: OrbitText.row.copyWith(color: Colors.white))),
+        ],
+      ),
+    ),
+  );
+}

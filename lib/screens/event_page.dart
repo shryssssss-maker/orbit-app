@@ -72,10 +72,9 @@ class EventPage extends ConsumerWidget {
             child: Container(
               width: 52, height: 52,
               decoration: ShapeDecoration(
-                color: OrbitColors.surface, shape: squircle(OrbitRadius.button),
-                shadows: const [BoxShadow(
-                  color: Color(0x1F000000), blurRadius: 14, offset: Offset(0, 4))]),
-              child: const Icon(LucideIcons.share, size: 20, color: OrbitColors.ink),
+                color: OrbitColors.surface,
+                shape: squircle(OrbitRadius.button, side: hairline)),
+              child: Icon(LucideIcons.share, size: 20, color: OrbitColors.text),
             ),
           ),
         ],

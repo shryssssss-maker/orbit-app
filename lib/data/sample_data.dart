@@ -76,3 +76,21 @@ List<OrbitEvent> sampleEvents(DateTime now) {
       about: 'Seventies to nineties, start to finish. Dress for it.'),
   ];
 }
+
+const sampleClubs = [
+  Club(id: 'techideate', name: 'TECHIDEATE', handle: 'techideate', category: 'Workshop',
+    members: 92, official: true, image: 'techideate_51.jpg', tint: Color(0xFF10206B),
+    about: 'Workshops and hands-on tech events at MUJ.'),
+  Club(id: 'roamline', name: 'Roamline Riders', handle: 'roamline-riders', category: 'Sports',
+    members: 4, tint: Color(0xFF3A3A3A),
+    about: 'A motorcycle club for organised rides and long-range trips, with an emphasis on road discipline.'),
+  Club(id: 'lost-compass', name: 'Lost Compass Adventures', handle: 'lost-compass-adventures',
+    category: 'Travel', members: 4, tint: Color(0xFF35604A),
+    about: 'Lost, but never off the trail. Trek, explore, repeat.'),
+  Club(id: 'startups', name: 'Startups & Networking', handle: 'startups-networking',
+    category: 'Networking & Social', members: 3, tint: Color(0xFF2E5E5A),
+    about: 'For founders and future founders to trade ideas, share opportunities and find collaborators.'),
+  Club(id: 'cycling', name: 'Cycling Gang', handle: 'cycling-gang', category: 'Sports',
+    members: 2, image: 'cycling.jpg', tint: Color(0xFF9A5B33),
+    about: 'Early morning and weekend group rides around Jaipur. Helmets on, chai stops included.'),
+];

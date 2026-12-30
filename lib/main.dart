@@ -13,11 +13,38 @@ void main() {
   runApp(const ProviderScope(child: OrbitApp()));
 }
 
-class OrbitApp extends StatelessWidget {
+class OrbitApp extends StatefulWidget {
   const OrbitApp({super.key, this.opening = true});
 
   /// Plays the logo animation over the first screen.
   final bool opening;
+
+  @override
+  State<OrbitApp> createState() => _OrbitAppState();
+}
+
+class _OrbitAppState extends State<OrbitApp> {
+  @override
+  void initState() {
+    super.initState();
+    OrbitColors.dark.addListener(_recolour);
+  }
+
+  @override
+  void dispose() {
+    OrbitColors.dark.removeListener(_recolour);
+    super.dispose();
+  }
+
+  /// Colours are read while building, so every element is asked to rebuild.
+  /// State, scroll positions and open pages all stay where they are.
+  void _recolour() {
+    void visit(Element e) {
+      e.markNeedsBuild();
+      e.visitChildren(visit);
+    }
+    (context as Element).visitChildren(visit);
+  }
 
   @override
   Widget build(BuildContext context) => MaterialApp(

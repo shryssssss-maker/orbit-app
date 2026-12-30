@@ -99,3 +99,56 @@ class OrbitChip extends StatelessWidget {
     );
   }
 }
+
+/// Text tabs with an underline that springs between them.
+class UnderlineTabs extends StatelessWidget {
+  const UnderlineTabs({
+    super.key, required this.tabs, required this.index, required this.onChanged,
+  });
+  final List<String> tabs;
+  final int index;
+  final ValueChanged<int> onChanged;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final w = box.maxWidth / tabs.length;
+      return SizedBox(
+        height: 58,
+        child: Stack(
+          children: [
+            Row(
+              children: [
+                for (final (i, tab) in tabs.indexed)
+                  Expanded(
+                    child: Pressable(
+                      onTap: () => onChanged(i),
+                      selected: i == index,
+                      child: Center(
+                        child: Text(tab, style: OrbitText.label.copyWith(
+                          color: OrbitColors.ink, fontWeight: FontWeight.w500)),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+            Positioned(
+              bottom: 0, left: 0,
+              child: SingleMotionBuilder(
+                motion: const CupertinoMotion.snappy(),
+                value: index * w,
+                builder: (context, x, child) =>
+                    Transform.translate(offset: Offset(x, 0), child: child),
+                child: Container(
+                  width: w, height: 3,
+                  decoration: const ShapeDecoration(
+                    color: OrbitColors.fill, shape: StadiumBorder()),
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+    },
+  );
+}

@@ -96,7 +96,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                       Container(
                         width: 54, height: 54,
                         decoration: ShapeDecoration(
-                          color: i.color.withValues(alpha: 0.12), shape: squircle(17)),
+                          color: i.color.withValues(alpha: 0.12), shape: squircle(OrbitRadius.tile)),
                         child: Icon(i.icon, size: 24, color: i.color),
                       ),
                       const SizedBox(width: 12),

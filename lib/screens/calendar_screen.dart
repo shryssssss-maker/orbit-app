@@ -398,7 +398,7 @@ class _MonthStrip extends StatelessWidget {
               children: [
                 if (highlight != null && !selected)
                   ClipRSuperellipse(
-                    borderRadius: BorderRadius.circular(15),
+                    borderRadius: BorderRadius.circular(OrbitRadius.control),
                     child: EventArt(highlight)),
                 SingleMotionBuilder(
                   motion: const CupertinoMotion.snappy(),

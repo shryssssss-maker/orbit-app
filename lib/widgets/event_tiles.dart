@@ -118,10 +118,11 @@ class EventRow extends ConsumerWidget {
       label: '${event.title}, ${whenLabel(event, now)}, ${event.venue}',
       page: (_) => EventPage(event: event),
       builder: (context, art) => ColoredBox(
-        color: boxed ? Colors.transparent : OrbitColors.surface,
+        color: boxed ? Color(0x00000000) : OrbitColors.surface,
         child: DecoratedBox(
           decoration: ShapeDecoration(
-            color: OrbitColors.surface, shape: squircle(OrbitRadius.card)),
+            color: OrbitColors.surface,
+            shape: squircle(OrbitRadius.card, side: boxed ? hairline : BorderSide.none)),
           child: Padding(
             padding: boxed
                 ? const EdgeInsets.all(12)

@@ -49,3 +49,35 @@ class MetaLine extends StatelessWidget {
     textAlign: center ? TextAlign.center : TextAlign.start,
   );
 }
+
+class FlameGlyph extends StatelessWidget {
+  const FlameGlyph({super.key, required this.size});
+  final double size;
+
+  @override
+  Widget build(BuildContext context) =>
+      CustomPaint(size: Size.square(size), painter: const _FlamePainter());
+}
+
+class _FlamePainter extends CustomPainter {
+  const _FlamePainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.scale(size.width / 24);
+    canvas.drawPath(
+      Path()
+        ..moveTo(12.8, 1.4)
+        ..cubicTo(13.2, 5.4, 19.8, 8.6, 19.8, 15)
+        ..arcToPoint(const Offset(4.2, 15), radius: const Radius.circular(7.8))
+        ..cubicTo(4.2, 11.6, 5.9, 9.4, 7.4, 7.5)
+        ..cubicTo(7.8, 9, 8.6, 9.9, 9.7, 10.2)
+        ..cubicTo(9.4, 7, 10.6, 3.6, 12.8, 1.4)
+        ..close(),
+      Paint()..color = OrbitColors.ink2,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_FlamePainter old) => false;
+}

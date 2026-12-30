@@ -1,0 +1,99 @@
+import 'dart:math' as math;
+import 'dart:ui' show lerpDouble;
+
+import 'package:flutter/gestures.dart';
+import 'package:flutter/physics.dart';
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../theme/orbit_theme.dart';
+import 'pressable.dart';
+
+/// Where a card currently sits on screen.
+typedef CardGeometry = ({Rect card, Rect art, Size layoutSize});
+
+/// A card that grows into a full page from exactly where it is.
+///
+/// [builder] lays the card out around an artwork slot. While the page is open
+/// the card is hidden, so it reads as one object that moved.
+class CardSource extends StatefulWidget {
+  const CardSource({
+    super.key,
+    required this.art,
+    required this.builder,
+    required this.page,
+    required this.label,
+    this.radius = OrbitRadius.card,
+    this.artRadius = OrbitRadius.art,
+    this.color = OrbitColors.surface,
+  });
+
+  final Widget art;
+  final Widget Function(BuildContext context, Widget art) builder;
+  final WidgetBuilder page;
+  final String label;
+  final double radius;
+  final double artRadius;
+  final Color color;
+
+  @override
+  State<CardSource> createState() => CardSourceState();
+}
+
+class CardSourceState extends State<CardSource> {
+  final _cardKey = GlobalKey();
+  final _artKey = GlobalKey();
+  bool _away = false;
+
+  void _setAway(bool value) {
+    if (mounted && _away != value) setState(() => _away = value);
+  }
+
+  static Rect _globalRect(RenderBox box) =>
+      MatrixUtils.transformRect(box.getTransformTo(null), Offset.zero & box.size);
+
+  CardGeometry? measure() {
+    if (!mounted) return null;
+    final card = _cardKey.currentContext?.findRenderObject();
+    final art = _artKey.currentContext?.findRenderObject();
+    if (card is! RenderBox || art is! RenderBox) return null;
+    if (!card.attached || !card.hasSize || !art.attached || !art.hasSize) {
+      return null;
+    }
+    return (card: _globalRect(card), art: _globalRect(art), layoutSize: card.size);
+  }
+
+  Widget _slot({required bool visible, Key? key}) => KeyedSubtree(
+    key: key,
+    child: Opacity(
+      opacity: visible ? 1 : 0,
+      child: ClipRSuperellipse(
+        borderRadius: BorderRadius.circular(widget.artRadius),
+        child: widget.art,
+      ),
+    ),
+  );
+
+  void open() {
+    final geometry = measure();
+    if (geometry == null || _away) return;
+    Navigator.of(context, rootNavigator: true)
+        .push(CardRoute<void>(source: this, geometry: geometry));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Pressable(
+      onTap: open,
+      scale: 0.97,
+      label: widget.label,
+      child: Opacity(
+        opacity: _away ? 0 : 1,
+        child: KeyedSubtree(
+          key: _cardKey,
+          child: widget.builder(context, _slot(visible: true, key: _artKey)),
+        ),
+      ),
+    );
+  }
+}

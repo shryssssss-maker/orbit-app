@@ -57,22 +57,23 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
           height: 52,
           padding: const EdgeInsets.only(left: 16, right: 6),
           decoration: ShapeDecoration(
-            color: OrbitColors.surface, shape: squircle(OrbitRadius.button)),
+            color: OrbitColors.surface,
+            shape: squircle(OrbitRadius.button, side: hairline)),
           child: Row(
             children: [
-              const Icon(LucideIcons.search, size: 20, color: OrbitColors.ink2),
-              const SizedBox(width: 10),
+              Icon(LucideIcons.search, size: 20, color: OrbitColors.text2),
+              SizedBox(width: 10),
               Expanded(
                 child: TextField(
                   controller: _text,
                   onChanged: (_) => setState(() {}),
                   textInputAction: TextInputAction.search,
-                  cursorColor: OrbitColors.ink,
+                  cursorColor: OrbitColors.accent,
                   style: OrbitText.row.copyWith(fontWeight: FontWeight.w500),
                   decoration: InputDecoration.collapsed(
                     hintText: 'Events, clubs or places',
                     hintStyle: OrbitText.row.copyWith(
-                      fontWeight: FontWeight.w500, color: OrbitColors.ink3)),
+                      fontWeight: FontWeight.w500, color: OrbitColors.text3)),
                 ),
               ),
               if (q.isNotEmpty)

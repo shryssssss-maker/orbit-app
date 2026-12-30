@@ -29,7 +29,8 @@ class EventArt extends StatelessWidget {
   @override
   Widget build(BuildContext context) => event.image != null
       ? Photo(event.image!)
-      : _Poster(title: event.title, tint: event.tint, icon: event.interest.icon);
+      : _Poster(
+          title: event.title, look: posterFor(event.id, featured: event.featured), icon: event.interest.icon);
 }
 
 class ClubArt extends StatelessWidget {
@@ -39,69 +40,70 @@ class ClubArt extends StatelessWidget {
   @override
   Widget build(BuildContext context) => club.image != null
       ? Photo(club.image!)
-      : _Poster(title: club.name, tint: club.tint);
+      : _Poster(title: club.name, look: posterFor(club.id));
 }
+
+typedef PosterInk = ({Color back, Color type, Color ring});
+
+/// Volt is kept for featured posters, so it always means something.
+const _loud = (back: Palette.volt, type: Palette.ink, ring: Color(0x260B0B0F));
+
+/// The rest are picked by id, so each poster keeps its own look.
+PosterInk posterFor(String id, {bool featured = false}) => featured ? _loud : const <PosterInk>[
+  (back: Palette.graphite, type: Palette.volt, ring: Color(0x40D4FF3A)),
+  (back: Palette.paper, type: Palette.ink, ring: Palette.volt),
+  (back: Palette.graphite, type: Palette.paper, ring: Color(0x668A8A94)),
+][id.codeUnits.fold(0, (a, b) => a + b) % 3];
 
 /// A small typographic poster for anything without a photo. Laid out on a
 /// fixed canvas and scaled, so it looks identical at every size.
 class _Poster extends StatelessWidget {
-  const _Poster({required this.title, required this.tint, this.icon});
+  const _Poster({required this.title, required this.look, this.icon});
   final String title;
-  final Color tint;
+  final PosterInk look;
   final IconData? icon;
 
   @override
-  Widget build(BuildContext context) {
-    final hsl = HSLColor.fromColor(tint);
-    final light = hsl
-        .withLightness((hsl.lightness + 0.42).clamp(0.0, 0.88))
-        .withSaturation((hsl.saturation + 0.1).clamp(0.0, 1.0))
-        .toColor();
-    return FittedBox(
-      fit: BoxFit.cover,
-      child: SizedBox(
-        width: 200,
-        height: 200,
-        child: ColoredBox(
-          color: tint,
-          child: ClipRect(
-            child: Stack(
-              children: [
-                Positioned(
-                  right: -46, bottom: -46,
-                  child: Container(
-                    width: 150, height: 150,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                        color: light.withValues(alpha: 0.35), width: 20),
-                    ),
-                  ),
+  Widget build(BuildContext context) => FittedBox(
+    fit: BoxFit.cover,
+    child: SizedBox(
+      width: 200,
+      height: 200,
+      child: ColoredBox(
+        color: look.back,
+        child: ClipRect(
+          child: Stack(
+            children: [
+              Positioned(
+                right: -46, bottom: -46,
+                child: Container(
+                  width: 150, height: 150,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(color: look.ring, width: 20)),
                 ),
-                if (icon != null)
-                  Positioned(
-                    right: 16, bottom: 16,
-                    child: Icon(icon, size: 34, color: light),
-                  ),
+              ),
+              if (icon != null)
                 Positioned(
-                  left: 16, top: 16, right: 16, bottom: 58,
-                  child: FittedBox(
-                    fit: BoxFit.contain,
-                    alignment: Alignment.topLeft,
-                    child: Text(
-                      title.toUpperCase().split(' ').join('\n'),
-                      textScaler: TextScaler.noScaling,
-                      style: OrbitText.title.copyWith(
-                        color: light, height: 0.94, fontWeight: FontWeight.w900,
-                        letterSpacing: -1.2),
-                    ),
-                  ),
+                  right: 16, bottom: 16,
+                  child: Icon(icon, size: 32, color: look.type)),
+              Positioned(
+                left: 16, top: 16, right: 16, bottom: 58,
+                child: FittedBox(
+                  fit: BoxFit.contain,
+                  alignment: Alignment.topLeft,
+                  child: Text(
+                    title.toUpperCase().split(' ').join('\n'),
+                    textScaler: TextScaler.noScaling,
+                    style: OrbitText.title.copyWith(
+                      color: look.type, height: 0.94, letterSpacing: -1.2,
+                      fontWeight: FontWeight.w900)),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
-    );
-  }
+    ),
+  );
 }

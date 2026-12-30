@@ -12,3 +12,15 @@ final eventsProvider = Provider<List<OrbitEvent>>(
     ..sort((a, b) => a.start.compareTo(b.start)),
 );
 final clubsProvider = Provider<List<Club>>((ref) => sampleClubs);
+
+class IdSet extends Notifier<Set<String>> {
+  @override
+  Set<String> build() => const {};
+
+  void toggle(String id) =>
+      state = state.contains(id) ? ({...state}..remove(id)) : {...state, id};
+}
+
+/// Kept in memory only for now; both move to the account with sign-in.
+final interestedProvider = NotifierProvider<IdSet, Set<String>>(IdSet.new);
+final joinedProvider = NotifierProvider<IdSet, Set<String>>(IdSet.new);

@@ -45,4 +45,21 @@ void main() {
     expect(find.byType(EventPage), findsNothing);
     expect(find.text('Coffee Cupping 101'), findsOneWidget);
   });
+
+  testWidgets('back in the middle of opening reverses without a jump', (tester) async {
+    await _start(tester);
+    await tester.tap(find.text('Coffee Cupping 101'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 120));
+    final route = ModalRoute.of(tester.element(find.byType(EventPage)))!;
+    final before = route.animation!.value;
+    expect(before, inExclusiveRange(0.05, 0.98));
+
+    await tester.binding.handlePopRoute();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 16));
+    expect((route.animation!.value - before).abs(), lessThan(0.15));
+    await tester.pumpAndSettle();
+    expect(find.byType(EventPage), findsNothing);
+  });
 }

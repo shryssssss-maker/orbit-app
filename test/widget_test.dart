@@ -31,4 +31,18 @@ void main() {
     expect(timeLabel(DateTime(2026, 1, 1, 12)), '12 PM');
     expect(timeLabel(DateTime(2026, 1, 1, 18, 30)), '6:30 PM');
   });
+
+  testWidgets('a card opens into its page and back closes it', (tester) async {
+    await _start(tester);
+    expect(find.text('Tuesday, November 10th'), findsOneWidget);
+
+    await tester.tap(find.text('Coffee Cupping 101'));
+    await tester.pumpAndSettle();
+    expect(find.byType(EventPage), findsOneWidget);
+
+    await tester.tap(find.bySemanticsLabel('Back'));
+    await tester.pumpAndSettle();
+    expect(find.byType(EventPage), findsNothing);
+    expect(find.text('Coffee Cupping 101'), findsOneWidget);
+  });
 }

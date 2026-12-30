@@ -80,4 +80,14 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(EventPage), findsNothing);
   });
+
+  testWidgets('the card is hidden while its page is open', (tester) async {
+    await _start(tester);
+    await tester.tap(find.text('Coffee Cupping 101'));
+    await tester.pumpAndSettle();
+    final hidden = tester.widgetList<Opacity>(find.descendant(
+      of: find.byType(CardSource, skipOffstage: false).first,
+      matching: find.byType(Opacity, skipOffstage: false)));
+    expect(hidden.first.opacity, 0);
+  });
 }

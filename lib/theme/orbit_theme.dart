@@ -44,3 +44,12 @@ abstract final class OrbitText {
   static final tab = _base.copyWith(
     fontSize: 11.5, height: 1.2, letterSpacing: -0.1, fontWeight: FontWeight.w600);
 }
+
+/// Measured from the reference screens, in points.
+abstract final class OrbitRadius {
+  static const panel = 52.0;
+  static const card = 30.0;
+  static const art = 20.0;
+  static const hero = 30.0;
+  static const button = 18.0;
+}

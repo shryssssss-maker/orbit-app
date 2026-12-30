@@ -127,7 +127,7 @@ class UnderlineTabs extends StatelessWidget {
                       selected: i == index,
                       child: Center(
                         child: Text(tab, style: OrbitText.label.copyWith(
-                          color: OrbitColors.ink, fontWeight: FontWeight.w500)),
+                          color: OrbitColors.text, fontWeight: FontWeight.w500)),
                       ),
                     ),
                   ),
@@ -142,7 +142,7 @@ class UnderlineTabs extends StatelessWidget {
                     Transform.translate(offset: Offset(x, 0), child: child),
                 child: Container(
                   width: w, height: 3,
-                  decoration: const ShapeDecoration(
+                  decoration: ShapeDecoration(
                     color: OrbitColors.fill, shape: StadiumBorder()),
                 ),
               ),

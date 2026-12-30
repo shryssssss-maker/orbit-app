@@ -128,10 +128,8 @@ class _OpeningState extends State<Opening> with SingleTickerProviderStateMixin {
             animation: _clock,
             builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
               value: OpeningMotion.revealAt(_clock.value) > 0.9
-                  ? darkStatusIcons
-                  : lightStatusIcons.copyWith(
-                      systemNavigationBarColor: OrbitColors.shell,
-                      systemNavigationBarIconBrightness: Brightness.light),
+                  ? pageStatusIcons
+                  : lightStatusIcons,
               child: child!,
             ),
             child: CustomPaint(
@@ -197,7 +195,7 @@ class _OpeningPainter extends CustomPainter {
         black);
       if (reveal < 1) {
         canvas.drawOval(
-          window, Paint()..color = Color.fromRGBO(0, 0, 0, 1 - reveal));
+          window, Paint()..color = Palette.ink.withValues(alpha: 1 - reveal));
       }
     }
 

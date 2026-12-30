@@ -182,11 +182,11 @@ class EventPoster extends ConsumerWidget {
     return CardSource(
       art: EventArt(event),
       artRadius: OrbitRadius.hero,
-      color: OrbitColors.cream,
+      color: OrbitColors.page,
       label: '${event.title}, ${whenLabel(event, now)}',
       page: (_) => EventPage(event: event),
       builder: (context, art) => ColoredBox(
-        color: OrbitColors.cream,
+        color: OrbitColors.page,
         child: SizedBox(
           width: 216,
           child: Column(

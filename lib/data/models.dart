@@ -36,3 +36,39 @@ class Club {
   final bool official;
   final String? image;
 }
+
+@immutable
+class OrbitEvent {
+  const OrbitEvent({
+    required this.id,
+    required this.title,
+    required this.start,
+    required this.end,
+    required this.venue,
+    required this.interest,
+    required this.going,
+    required this.about,
+    required this.tint,
+    this.price = 0,
+    this.spotsLeft,
+    this.clubId,
+    this.image,
+    this.featured = false,
+  });
+
+  final String id, title, venue, about;
+  final DateTime start, end;
+  final Interest interest;
+  final int going, price;
+  final int? spotsLeft;
+  final String? clubId, image;
+
+  /// Colours the top of the event page.
+  final Color tint;
+  final bool featured;
+
+  bool get isFree => price == 0;
+  String get priceLabel => isFree ? 'Free' : '₹$price';
+  String get goingLabel =>
+      going >= 1000 ? '${(going / 1000).toStringAsFixed(1)}k' : '$going';
+}

@@ -106,12 +106,12 @@ class _TabItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = on ? Colors.white : OrbitColors.tabIdle;
+    final color = on ? Palette.paper : OrbitColors.tabIdle;
     return Column(
       children: [
-        const SizedBox(height: 13),
-        Icon(icon, size: 25, color: color),
-        const SizedBox(height: 5),
+        SizedBox(height: 13),
+        Icon(icon, size: 25, color: on ? Palette.volt : color),
+        SizedBox(height: 5),
         Text(label, maxLines: 1, softWrap: false, overflow: TextOverflow.visible,
           style: OrbitText.tab.copyWith(color: color),
           textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.2)),

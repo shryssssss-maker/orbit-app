@@ -107,13 +107,14 @@ BorderSide get hairline => BorderSide(color: OrbitColors.line);
 
 ThemeData orbitTheme() => ThemeData(
   fontFamily: 'Inter',
-  brightness: Brightness.light,
+  brightness: Brightness.dark,
   scaffoldBackgroundColor: OrbitColors.shell,
   splashFactory: NoSplash.splashFactory,
   highlightColor: Colors.transparent,
   colorScheme: ColorScheme.fromSeed(
-    seedColor: OrbitColors.ink,
-    primary: OrbitColors.ink,
-    surface: OrbitColors.surface,
+    seedColor: Palette.volt,
+    brightness: Brightness.dark,
+    primary: Palette.volt,
+    surface: Palette.night,
   ),
 );

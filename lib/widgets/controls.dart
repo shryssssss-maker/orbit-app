@@ -24,3 +24,32 @@ class OrbitCard extends StatelessWidget {
     child: Padding(padding: padding, child: child),
   );
 }
+
+class RoundIcon extends StatelessWidget {
+  const RoundIcon({
+    super.key, required this.icon, required this.label, required this.onTap,
+    this.size = 40, this.color = OrbitColors.surface,
+  });
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+  final double size;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => Pressable(
+    onTap: onTap,
+    label: label,
+    scale: 0.9,
+    child: SizedBox.square(
+      dimension: size,
+      child: Center(
+        child: Container(
+          width: size, height: size,
+          decoration: ShapeDecoration(color: color, shape: squircle(15)),
+          child: Icon(icon, size: 20, color: OrbitColors.ink),
+        ),
+      ),
+    ),
+  );
+}

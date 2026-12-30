@@ -197,7 +197,7 @@ class _MenuRoute extends PopupRoute<void> {
                 color: OrbitColors.surface,
                 elevation: 18,
                 shadowColor: Colors.black45,
-                shape: squircle(20),
+                shape: squircle(20, side: hairline),
                 clipBehavior: Clip.antiAlias,
                 child: IntrinsicWidth(
                   child: Column(
@@ -214,8 +214,8 @@ class _MenuRoute extends PopupRoute<void> {
                             padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 15),
                             child: Row(
                               children: [
-                                Icon(item.icon, size: 18, color: OrbitColors.ink),
-                                const SizedBox(width: 12),
+                                Icon(item.icon, size: 18, color: OrbitColors.text),
+                                SizedBox(width: 12),
                                 Text(item.label, style: OrbitText.label),
                               ],
                             ),

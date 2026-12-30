@@ -435,7 +435,7 @@ class _CardFlightState extends State<_CardFlight>
                 Positioned.fill(
                   child: IgnorePointer(
                     child: ColoredBox(
-                      color: Color.fromRGBO(0, 0, 0, 0.45 * t * (1 - 0.6 * pull)),
+                      color: Palette.ink.withValues(alpha: 0.72 * t * (1 - 0.5 * pull)),
                     ),
                   ),
                 ),

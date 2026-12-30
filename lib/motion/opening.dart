@@ -141,3 +141,76 @@ class _OpeningState extends State<Opening> with SingleTickerProviderStateMixin {
     ],
   );
 }
+
+class _OpeningPainter extends CustomPainter {
+  _OpeningPainter(this.clock, this.logo) : super(repaint: clock);
+  final Animation<double> clock;
+  final ui.Image? logo;
+
+  // Measured from orbit_logo.png, in its own 1254 px space.
+  static const _side = 1254.0;
+  static const _middle = Offset(633, 647);
+
+  /// Largest circle inside the ring that nothing crosses.
+  static const _gap = Offset(666, 622);
+  static const _gapRadius = 168.0;
+
+  /// A circle that runs underneath solid ring all the way round, which hides
+  /// the edge between the black and the app.
+  static const _window = Offset(598, 640);
+  static const _windowRadius = 288.0;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final black = Paint()..color = OrbitColors.shell;
+    final screen = Offset.zero & size;
+    final t = clock.value;
+    final image = logo;
+    if (image == null || t <= 0) {
+      canvas.drawRect(screen, black);
+      return;
+    }
+
+    final centre = size.center(Offset.zero);
+    final rest = math.min(size.shortestSide * 0.46, 210.0) / _side;
+    final end = centre.distance * 1.06 / (_gapRadius * rest);
+    final unit = rest * OpeningMotion.scaleAt(t, end);
+
+    // It grows around its own middle, then steers so the gap in the ring ends
+    // up dead centre.
+    final steer = Curves.easeInOut.transform(OpeningMotion.zoomAt(t));
+    final still = rest * math.min(1, unit / rest);
+    final gap = centre + (_gap - _middle) * still * (1 - steer);
+    Offset place(Offset p) => gap + (p - _gap) * unit;
+
+    final reveal = OpeningMotion.revealAt(t);
+    if (reveal == 0) {
+      canvas.drawRect(screen, black);
+    } else {
+      final window =
+          Rect.fromCircle(center: place(_window), radius: _windowRadius * unit);
+      canvas.drawPath(
+        Path()
+          ..fillType = PathFillType.evenOdd
+          ..addRect(screen)
+          ..addOval(window),
+        black);
+      if (reveal < 1) {
+        canvas.drawOval(
+          window, Paint()..color = Color.fromRGBO(0, 0, 0, 1 - reveal));
+      }
+    }
+
+    canvas.drawImageRect(
+      image,
+      Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
+      place(Offset.zero) & Size.square(_side * unit),
+      Paint()
+        ..filterQuality = FilterQuality.medium
+        ..color = Color.fromRGBO(0, 0, 0, (t / 0.1).clamp(0, 1)),
+    );
+  }
+
+  @override
+  bool shouldRepaint(_OpeningPainter old) => old.logo != logo;
+}

@@ -52,3 +52,92 @@ abstract final class OpeningMotion {
   static double appScaleAt(double t) =>
       0.93 + 0.07 * Curves.easeOutCubic.transform(((zoomAt(t) - 0.12) / 0.88).clamp(0.0, 1.0));
 }
+
+/// Plays once when the app starts from nothing, over the finished app.
+class Opening extends StatefulWidget {
+  const Opening({super.key, required this.child});
+  final Widget child;
+
+  @override
+  State<Opening> createState() => _OpeningState();
+}
+
+class _OpeningState extends State<Opening> with SingleTickerProviderStateMixin {
+  late final _clock = AnimationController(
+    vsync: this,
+    upperBound: OpeningMotion.total,
+    duration: Duration(microseconds: (OpeningMotion.total * 1e6).round()),
+  );
+  ui.Image? _logo;
+  bool _done = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _play();
+  }
+
+  Future<void> _play() async {
+    try {
+      final bytes = await rootBundle.load('assets/images/orbit_logo.png');
+      final codec = await ui.instantiateImageCodec(bytes.buffer.asUint8List());
+      final frame = await codec.getNextFrame();
+      if (!mounted) return frame.image.dispose();
+      setState(() => _logo = frame.image);
+    } catch (_) {
+      return _finish();
+    }
+    // The first screen is built and painted behind the black, so nothing heavy
+    // is left to do once the logo moves.
+    final images = PaintingBinding.instance.imageCache;
+    for (var i = 0; i < 40 && images.pendingImageCount > 0; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 16));
+    }
+    await WidgetsBinding.instance.endOfFrame;
+    if (!mounted) return;
+    if (MediaQuery.disableAnimationsOf(context)) return _finish();
+    await _clock.forward().orCancel.catchError((_) {});
+    _finish();
+  }
+
+  void _finish() {
+    if (mounted) setState(() => _done = true);
+  }
+
+  @override
+  void dispose() {
+    _clock.dispose();
+    _logo?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Stack(
+    fit: StackFit.expand,
+    textDirection: TextDirection.ltr,
+    children: [
+      AnimatedBuilder(
+        animation: _clock,
+        builder: (context, child) => Transform.scale(
+          scale: _done ? 1 : OpeningMotion.appScaleAt(_clock.value), child: child),
+        child: RepaintBoundary(child: widget.child),
+      ),
+      if (!_done)
+        AbsorbPointer(
+          child: AnimatedBuilder(
+            animation: _clock,
+            builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
+              value: OpeningMotion.revealAt(_clock.value) > 0.9
+                  ? darkStatusIcons
+                  : lightStatusIcons.copyWith(
+                      systemNavigationBarColor: OrbitColors.shell,
+                      systemNavigationBarIconBrightness: Brightness.light),
+              child: child!,
+            ),
+            child: CustomPaint(
+              painter: _OpeningPainter(_clock, _logo), size: Size.infinite),
+          ),
+        ),
+    ],
+  );
+}

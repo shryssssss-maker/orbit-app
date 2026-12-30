@@ -1,0 +1,34 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:orbit/data/models.dart';
+import 'package:orbit/data/providers.dart';
+import 'package:orbit/main.dart';
+import 'package:orbit/motion/card_flight.dart';
+import 'package:orbit/screens/event_page.dart';
+
+final _now = DateTime(2026, 11, 10, 9);
+
+Future<void> _start(WidgetTester tester, {Size size = const Size(393, 852)}) async {
+  tester.view.physicalSize = size * 3;
+  tester.view.devicePixelRatio = 3;
+  tester.view.padding = const FakeViewPadding(top: 59 * 3, bottom: 34 * 3);
+  addTearDown(tester.view.reset);
+  await tester.pumpWidget(ProviderScope(
+    overrides: [nowProvider.overrideWithValue(_now)],
+    child: const OrbitApp(opening: false),
+  ));
+  await tester.pumpAndSettle();
+}
+
+void main() {
+  test('date labels', () {
+    expect(longDate(DateTime(2026, 11, 10)), 'Tuesday, November 10th');
+    expect(longDate(DateTime(2026, 11, 11)), 'Wednesday, November 11th');
+    expect(longDate(DateTime(2026, 11, 22)), 'Sunday, November 22nd');
+    expect(dayLabel(DateTime(2026, 11, 10, 20), _now), 'Tonight');
+    expect(dayLabel(DateTime(2026, 11, 11, 8), _now), 'Tomorrow');
+    expect(timeLabel(DateTime(2026, 1, 1, 12)), '12 PM');
+    expect(timeLabel(DateTime(2026, 1, 1, 18, 30)), '6:30 PM');
+  });
+}

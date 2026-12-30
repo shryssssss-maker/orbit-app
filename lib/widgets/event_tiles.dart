@@ -50,6 +50,20 @@ class MetaLine extends StatelessWidget {
   );
 }
 
+/// Red is only ever used for something happening right now.
+class LiveBadge extends StatelessWidget {
+  const LiveBadge({super.key});
+
+  @override
+  Widget build(BuildContext context) => Container(
+    margin: const EdgeInsets.only(right: 7),
+    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+    decoration: ShapeDecoration(color: Palette.error, shape: squircle(7)),
+    child: Text('LIVE', style: OrbitText.tab.copyWith(
+      color: Palette.paper, fontSize: 10, letterSpacing: 0.4, fontWeight: FontWeight.w700)),
+  );
+}
+
 class FlameGlyph extends StatelessWidget {
   const FlameGlyph({super.key, required this.size});
   final double size;
@@ -122,12 +136,15 @@ class EventRow extends ConsumerWidget {
                     children: [
                       Text(event.title, style: OrbitText.row,
                         maxLines: 1, overflow: TextOverflow.ellipsis),
-                      const SizedBox(height: 3),
-                      MetaLine([
-                        (OrbitIcons.date,
+                      SizedBox(height: 3),
+                      Row(children: [
+                      if (event.isLive(now)) const LiveBadge(),
+                      Flexible(child: MetaLine([
+                        if (!event.isLive(now)) (OrbitIcons.date,
                           showDay ? whenLabel(event, now) : timeLabel(event.start)),
                         (OrbitIcons.going, event.goingLabel),
                         (OrbitIcons.place, event.venue),
+                      ])),
                       ]),
                       if (club != null && showHost) ...[
                         const SizedBox(height: 6),

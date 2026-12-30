@@ -124,3 +124,31 @@ class DismissDrag extends ChangeNotifier {
     return 0;
   }
 }
+
+/// Hands a downward pull at the top of the page to [DismissDrag].
+class DismissScrollPhysics extends BouncingScrollPhysics {
+  const DismissScrollPhysics(this.drag, {super.parent});
+  final DismissDrag drag;
+
+  @override
+  DismissScrollPhysics applyTo(ScrollPhysics? ancestor) =>
+      DismissScrollPhysics(drag, parent: buildParent(ancestor));
+
+  @override
+  bool shouldAcceptUserOffset(ScrollMetrics position) => true;
+
+  @override
+  double applyPhysicsToUserOffset(ScrollMetrics position, double offset) {
+    final pullingDown = position.pixels <= position.minScrollExtent && offset > 0;
+    if (!drag.active && !pullingDown) {
+      return super.applyPhysicsToUserOffset(position, offset);
+    }
+    return drag.consume(offset);
+  }
+
+  @override
+  Simulation? createBallisticSimulation(ScrollMetrics position, double velocity) {
+    if (drag.active && !position.outOfRange) return null;
+    return super.createBallisticSimulation(position, velocity);
+  }
+}

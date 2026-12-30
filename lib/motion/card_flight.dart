@@ -444,8 +444,15 @@ class _CardFlightState extends State<_CardFlight>
                   child: ClipRSuperellipse(
                     clipBehavior: flying || pull > 0 ? Clip.antiAlias : Clip.none,
                     borderRadius: BorderRadius.circular(radius),
-                    child: ColoredBox(
-                      color: Color.lerp(route.color, OrbitColors.cream, t)!,
+                    child: Container(
+                      color: Color.lerp(route.color, OrbitColors.page, t)!,
+                      foregroundDecoration: ShapeDecoration(
+                        shape: RoundedSuperellipseBorder(
+                          borderRadius: BorderRadius.circular(radius),
+                          side: BorderSide(
+                            color: OrbitColors.line.withValues(
+                              alpha: flying ? 1 - _band(t, 0.9, 1) : math.min(pull * 5, 1)),
+                            width: 1.2))),
                       child: Stack(
                         fit: StackFit.expand,
                         children: [

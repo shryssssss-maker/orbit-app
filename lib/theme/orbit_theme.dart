@@ -49,7 +49,7 @@ abstract final class OrbitText {
 abstract final class OrbitRadius {
   static const panel = 20.0;
   static const card = 14.0;
-  static const art = 20.0;
+  static const art = 10.0;
   static const hero = 16.0;
   static const button = 12.0;
   static const control = 10.0;

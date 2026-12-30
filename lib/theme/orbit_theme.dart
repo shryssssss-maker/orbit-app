@@ -45,13 +45,14 @@ abstract final class OrbitText {
     fontSize: 11.5, height: 1.2, letterSpacing: -0.1, fontWeight: FontWeight.w600);
 }
 
-/// Measured from the reference screens, in points.
+/// Soft rectangles: clearly square, never sharp. Inner corners are always a
+/// little tighter than the shape that holds them.
 abstract final class OrbitRadius {
   static const panel = 20.0;
-  static const card = 14.0;
-  static const art = 10.0;
   static const hero = 16.0;
+  static const card = 14.0;
   static const button = 12.0;
+  static const art = 10.0;
   static const control = 10.0;
   static const tile = 9.0;
   static const small = 8.0;

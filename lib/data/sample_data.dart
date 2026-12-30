@@ -71,7 +71,7 @@ List<OrbitEvent> sampleEvents(DateTime now) {
       tint: const Color(0xFF2E5E5A),
       about: 'Three student founders answer anything, including what they got wrong.'),
     OrbitEvent(id: 'retro', title: 'Retro Bollywood Night', start: at(11, 20), end: at(11, 23),
-      venue: 'Open Air Theatre', interest: Interest.music, going: 618, price: 199,
+      venue: 'Open Air Theatre', interest: Interest.music, going: 618, price: 199, featured: true,
       tint: const Color(0xFFA63A2B),
       about: 'Seventies to nineties, start to finish. Dress for it.'),
   ];

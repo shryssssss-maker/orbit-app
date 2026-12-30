@@ -21,3 +21,23 @@ class Photo extends StatelessWidget {
     excludeFromSemantics: true,
   );
 }
+
+class EventArt extends StatelessWidget {
+  const EventArt(this.event, {super.key});
+  final OrbitEvent event;
+
+  @override
+  Widget build(BuildContext context) => event.image != null
+      ? Photo(event.image!)
+      : _Poster(title: event.title, tint: event.tint, icon: event.interest.icon);
+}
+
+class ClubArt extends StatelessWidget {
+  const ClubArt(this.club, {super.key});
+  final Club club;
+
+  @override
+  Widget build(BuildContext context) => club.image != null
+      ? Photo(club.image!)
+      : _Poster(title: club.name, tint: club.tint);
+}

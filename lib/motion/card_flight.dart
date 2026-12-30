@@ -180,3 +180,38 @@ class FlightScope extends InheritedWidget {
   bool updateShouldNotify(FlightScope old) =>
       artKey != old.artKey || animation != old.animation || drag != old.drag;
 }
+
+const _artShadow = BoxShadow(
+  color: Color(0x26000000), blurRadius: 18, offset: Offset(0, 6));
+
+/// Marks where the travelling artwork lands on the page.
+class FlightArt extends StatelessWidget {
+  const FlightArt({super.key, required this.child, this.radius = OrbitRadius.hero});
+  final Widget child;
+  final double radius;
+
+  @override
+  Widget build(BuildContext context) {
+    final art = DecoratedBox(
+      decoration: ShapeDecoration(
+        shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(radius)),
+        shadows: const [_artShadow],
+      ),
+      child: ClipRSuperellipse(
+        borderRadius: BorderRadius.circular(radius),
+        child: child,
+      ),
+    );
+    final scope = FlightScope.maybeOf(context);
+    if (scope == null || MediaQuery.disableAnimationsOf(context)) return art;
+    return KeyedSubtree(
+      key: scope.artKey,
+      child: AnimatedBuilder(
+        animation: scope.animation,
+        builder: (context, child) =>
+            Opacity(opacity: scope.animation.value < 1 ? 0 : 1, child: child),
+        child: art,
+      ),
+    );
+  }
+}

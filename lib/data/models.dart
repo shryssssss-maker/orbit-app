@@ -66,6 +66,8 @@ class OrbitEvent {
   final Color tint;
   final bool featured;
 
+  bool isLive(DateTime now) => !now.isBefore(start) && now.isBefore(end);
+  bool get fewLeft => spotsLeft != null && spotsLeft! <= 16;
   bool get isFree => price == 0;
   String get priceLabel => isFree ? 'Free' : '₹$price';
   String get goingLabel =>

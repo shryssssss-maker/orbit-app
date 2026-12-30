@@ -50,7 +50,7 @@ abstract final class OrbitRadius {
   static const panel = 20.0;
   static const card = 30.0;
   static const art = 20.0;
-  static const hero = 30.0;
+  static const hero = 16.0;
   static const button = 18.0;
   static const control = 10.0;
   static const tile = 9.0;

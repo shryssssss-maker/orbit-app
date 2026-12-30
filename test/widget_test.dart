@@ -104,4 +104,23 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Coffee Cupping 101'), findsOneWidget);
   });
+
+  testWidgets('month opens, a day can be picked, tabs and search work', (tester) async {
+    await _start(tester);
+    await tester.tap(find.bySemanticsLabel('Show month'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Tuesday 17 November'));
+    await tester.pumpAndSettle();
+    expect(find.text('Tuesday, November 17th'), findsOneWidget);
+    expect(find.text("Freshers' Mixer"), findsOneWidget);
+
+    for (final tab in ['Places', 'Explore', 'Search']) {
+      await tester.tap(find.text(tab).last);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    }
+    await tester.enterText(find.byType(TextField), 'cycling');
+    await tester.pumpAndSettle();
+    expect(find.text('Cycling Gang'), findsWidgets);
+  });
 }

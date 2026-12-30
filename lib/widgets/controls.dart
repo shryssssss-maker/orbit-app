@@ -231,3 +231,26 @@ class _MenuRoute extends PopupRoute<void> {
     );
   }
 }
+
+class EmptyNote extends StatelessWidget {
+  const EmptyNote({super.key, required this.title, this.action, this.onAction});
+  final String title;
+  final String? action;
+  final VoidCallback? onAction;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(32, 56, 32, 32),
+    child: Column(
+      children: [
+        const Icon(LucideIcons.calendarDays, size: 28, color: OrbitColors.ink3),
+        const SizedBox(height: 12),
+        Text(title, style: OrbitText.row, textAlign: TextAlign.center),
+        if (action != null) ...[
+          const SizedBox(height: 16),
+          OrbitChip(label: action!, icon: LucideIcons.arrowRight, onTap: onAction!),
+        ],
+      ],
+    ),
+  );
+}

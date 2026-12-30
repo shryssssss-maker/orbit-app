@@ -82,3 +82,32 @@ int daysBetween(DateTime a, DateTime b) =>
         .inDays;
 
 DateTime addDays(DateTime d, int n) => DateTime(d.year, d.month, d.day + n);
+
+String timeLabel(DateTime t) =>
+    DateFormat(t.minute == 0 ? 'h a' : 'h:mm a', 'en_US').format(t);
+
+String dayLabel(DateTime t, DateTime now) {
+  final d = daysBetween(now, t);
+  if (d == 0) return t.hour >= 18 ? 'Tonight' : 'Today';
+  if (d == 1) return 'Tomorrow';
+  if (d > 1 && d < 7) return DateFormat('EEE').format(t);
+  return DateFormat('d MMM').format(t);
+}
+
+String whenLabel(OrbitEvent e, DateTime now) =>
+    '${dayLabel(e.start, now)}, ${timeLabel(e.start)}';
+
+String rangeLabel(OrbitEvent e, DateTime now) {
+  final a = timeLabel(e.start), b = timeLabel(e.end);
+  final sameHalf = a.substring(a.length - 2) == b.substring(b.length - 2);
+  return '${dayLabel(e.start, now)}, '
+      '${sameHalf ? a.substring(0, a.length - 3) : a} - $b';
+}
+
+String longDate(DateTime d) {
+  final n = d.day;
+  final suffix = n >= 11 && n <= 13
+      ? 'th'
+      : switch (n % 10) { 1 => 'st', 2 => 'nd', 3 => 'rd', _ => 'th' };
+  return '${DateFormat('EEEE, MMMM').format(d)} $n$suffix';
+}

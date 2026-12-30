@@ -69,7 +69,7 @@ class OrbitChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fg = selected ? Colors.white : OrbitColors.ink;
+    final fg = selected ? OrbitColors.onFill : OrbitColors.text;
     return Pressable(
       onTap: onTap,
       selected: selected,
@@ -85,14 +85,14 @@ class OrbitChip extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 16, color: selected ? fg : iconColor ?? fg),
-            const SizedBox(width: 6),
+            Icon(icon, size: 16, color: selected ? fg : OrbitColors.text2),
+            SizedBox(width: 6),
             Text(label, style: OrbitText.label.copyWith(color: fg, fontSize: 13, letterSpacing: -0.25)),
             if (count != null) ...[
               const SizedBox(width: 4),
               Text('($count)', style: OrbitText.label.copyWith(
                 fontSize: 13, letterSpacing: -0.25, fontWeight: FontWeight.w500,
-                color: selected ? Colors.white70 : OrbitColors.ink2)),
+                color: selected ? OrbitColors.onFill.withValues(alpha: 0.6) : OrbitColors.text2)),
             ],
           ],
         ),

@@ -240,7 +240,7 @@ class _Header extends StatelessWidget {
           onTap: () => openPlans(context),
           child: Container(
             width: 40, height: 40,
-            decoration: ShapeDecoration(color: OrbitColors.fill, shape: squircle(15)),
+            decoration: ShapeDecoration(color: OrbitColors.fill, shape: squircle(OrbitRadius.control)),
             padding: const EdgeInsets.all(3),
             child: Image.asset('assets/images/orbit_logo.png', cacheWidth: 160),
           ),

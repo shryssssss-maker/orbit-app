@@ -92,8 +92,8 @@ class EventPage extends ConsumerWidget {
             padding: const EdgeInsets.fromLTRB(12, 11, 12, 11),
             child: Row(
               children: [
-                const PlaceTile(size: 54, color: Color(0xFFFBEFE4)),
-                const SizedBox(width: 12),
+                PlaceTile(size: 54),
+                SizedBox(width: 12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -107,8 +107,8 @@ class EventPage extends ConsumerWidget {
                 Container(
                   width: 34, height: 34,
                   decoration: ShapeDecoration(
-                    shape: squircle(12, side: const BorderSide(color: OrbitColors.line))),
-                  child: const Icon(OrbitIcons.directions, size: 19, color: OrbitColors.ink),
+                    shape: squircle(12, side: BorderSide(color: OrbitColors.line))),
+                  child: Icon(OrbitIcons.directions, size: 19, color: Palette.info),
                 ),
               ],
             ),

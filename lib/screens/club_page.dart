@@ -59,45 +59,45 @@ class _ClubPageState extends ConsumerState<ClubPage> {
               color: joined ? Palette.success : null,
               onTap: () => ref.read(joinedProvider.notifier).toggle(club.id),
             ),
-            const SizedBox(width: 8),
+            SizedBox(width: 8),
             _Action(icon: LucideIcons.atSign, label: 'Copy handle', onTap: copy),
-            const SizedBox(width: 8),
+            SizedBox(width: 8),
             _Action(icon: LucideIcons.share, label: 'Share', onTap: share),
           ],
         ),
-        const SizedBox(height: 8),
+        SizedBox(height: 8),
         UnderlineTabs(
-          tabs: const ['Events', 'About'],
+          tabs: ['Events', 'About'],
           index: _tab,
           onChanged: (i) => setState(() => _tab = i),
         ),
-        const SizedBox(height: 20),
+        SizedBox(height: 20),
         AnimatedSwitcher(
-          duration: const Duration(milliseconds: 220),
+          duration: Duration(milliseconds: 220),
           switchInCurve: Curves.easeOutCubic,
           layoutBuilder: (current, previous) => Stack(
             alignment: Alignment.topCenter, children: [...previous, ?current]),
           child: _tab == 0
               ? Column(
-                  key: const ValueKey('events'),
+                  key: ValueKey('events'),
                   children: [
                     if (events.isEmpty)
-                      const EmptyNote(title: 'No events coming up'),
+                      EmptyNote(title: 'No events coming up'),
                     for (final e in events)
                       Padding(
-                        padding: const EdgeInsets.only(bottom: 8),
+                        padding: EdgeInsets.only(bottom: 8),
                         child: EventRow(e, boxed: true, showHost: false),
                       ),
                   ],
                 )
               : Padding(
-                  key: const ValueKey('about'),
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  key: ValueKey('about'),
+                  padding: EdgeInsets.symmetric(horizontal: 12),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Text(club.about, style: OrbitText.body),
-                      const SizedBox(height: 14),
+                      SizedBox(height: 14),
                       Text(club.category, style: OrbitText.label),
                     ],
                   ),
@@ -122,7 +122,7 @@ class _Action extends StatelessWidget {
       onTap: onTap,
       child: OrbitCard(
         radius: 22,
-        padding: const EdgeInsets.symmetric(vertical: 10),
+        padding: EdgeInsets.symmetric(vertical: 10),
         child: Column(
           children: [
             Icon(icon, size: 20, color: color ?? OrbitColors.text),

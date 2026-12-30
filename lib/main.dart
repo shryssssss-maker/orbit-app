@@ -10,7 +10,7 @@ void main() {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
-  runApp(const ProviderScope(child: OrbitApp()));
+  runApp(ProviderScope(child: OrbitApp()));
 }
 
 class OrbitApp extends StatefulWidget {
@@ -51,9 +51,9 @@ class _OrbitAppState extends State<OrbitApp> {
     title: 'Orbit Alt',
     debugShowCheckedModeBanner: false,
     theme: orbitTheme(),
-    scrollBehavior: const _OrbitScroll(),
-    builder: (context, child) => opening ? Opening(child: child!) : child!,
-    home: const Shell(),
+    scrollBehavior: _OrbitScroll(),
+    builder: (context, child) => widget.opening ? Opening(child: child!) : child!,
+    home: Shell(),
   );
 }
 
@@ -63,7 +63,7 @@ class _OrbitScroll extends MaterialScrollBehavior {
 
   @override
   ScrollPhysics getScrollPhysics(BuildContext context) =>
-      const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics());
+      BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics());
 
   @override
   Widget buildOverscrollIndicator(

@@ -50,7 +50,7 @@ class _PressableState extends State<Pressable> {
                 widget.onTap!();
               },
         child: SingleMotionBuilder(
-          motion: const CupertinoMotion.snappy(),
+          motion: CupertinoMotion.snappy(),
           value: _down ? widget.scale : 1,
           builder: (context, value, child) =>
               Transform.scale(scale: value, child: child),

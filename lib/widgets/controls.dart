@@ -74,9 +74,9 @@ class OrbitChip extends StatelessWidget {
       onTap: onTap,
       selected: selected,
       child: AnimatedContainer(
-        duration: const Duration(milliseconds: 180),
+        duration: Duration(milliseconds: 180),
         height: 32,
-        padding: const EdgeInsets.symmetric(horizontal: 12),
+        padding: EdgeInsets.symmetric(horizontal: 12),
         decoration: ShapeDecoration(
           color: selected ? OrbitColors.fill : OrbitColors.surface,
           shape: squircle(15, side: BorderSide(
@@ -89,7 +89,7 @@ class OrbitChip extends StatelessWidget {
             SizedBox(width: 6),
             Text(label, style: OrbitText.label.copyWith(color: fg, fontSize: 13, letterSpacing: -0.25)),
             if (count != null) ...[
-              const SizedBox(width: 4),
+              SizedBox(width: 4),
               Text('($count)', style: OrbitText.label.copyWith(
                 fontSize: 13, letterSpacing: -0.25, fontWeight: FontWeight.w500,
                 color: selected ? OrbitColors.onFill.withValues(alpha: 0.6) : OrbitColors.text2)),
@@ -136,7 +136,7 @@ class UnderlineTabs extends StatelessWidget {
             Positioned(
               bottom: 0, left: 0,
               child: SingleMotionBuilder(
-                motion: const CupertinoMotion.snappy(),
+                motion: CupertinoMotion.snappy(),
                 value: index * w,
                 builder: (context, x, child) =>
                     Transform.translate(offset: Offset(x, 0), child: child),
@@ -169,27 +169,27 @@ class _MenuRoute extends PopupRoute<void> {
   final List<({IconData icon, String label, VoidCallback onTap})> items;
 
   @override
-  Color? get barrierColor => const Color(0x1F000000);
+  Color? get barrierColor => Color(0x1F000000);
   @override
   bool get barrierDismissible => true;
   @override
   String? get barrierLabel => 'Close menu';
   @override
-  Duration get transitionDuration => const Duration(milliseconds: 340);
+  Duration get transitionDuration => Duration(milliseconds: 340);
   @override
-  Duration get reverseTransitionDuration => const Duration(milliseconds: 180);
+  Duration get reverseTransitionDuration => Duration(milliseconds: 180);
 
   @override
   Widget buildPage(BuildContext context, Animation<double> animation, Animation<double> _) {
     final scale = CurvedAnimation(
-      parent: animation, curve: const Cubic(0.2, 1.25, 0.35, 1), reverseCurve: Curves.easeIn);
+      parent: animation, curve: Cubic(0.2, 1.25, 0.35, 1), reverseCurve: Curves.easeIn);
     return Stack(
       children: [
         Positioned(
           top: anchor.bottom + 2,
           right: MediaQuery.sizeOf(context).width - anchor.right + 4,
           child: FadeTransition(
-            opacity: CurvedAnimation(parent: animation, curve: const Interval(0, 0.45)),
+            opacity: CurvedAnimation(parent: animation, curve: Interval(0, 0.45)),
             child: ScaleTransition(
               scale: Tween(begin: 0.25, end: 1.0).animate(scale),
               alignment: Alignment.topRight,
@@ -211,7 +211,7 @@ class _MenuRoute extends PopupRoute<void> {
                             item.onTap();
                           },
                           child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 15),
+                            padding: EdgeInsets.symmetric(horizontal: 18, vertical: 15),
                             child: Row(
                               children: [
                                 Icon(item.icon, size: 18, color: OrbitColors.text),
@@ -241,14 +241,14 @@ class EmptyNote extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(32, 56, 32, 32),
+    padding: EdgeInsets.fromLTRB(32, 56, 32, 32),
     child: Column(
       children: [
         Icon(LucideIcons.calendarDays, size: 28, color: OrbitColors.text3),
         SizedBox(height: 12),
         Text(title, style: OrbitText.row, textAlign: TextAlign.center),
         if (action != null) ...[
-          const SizedBox(height: 16),
+          SizedBox(height: 16),
           OrbitChip(label: action!, icon: LucideIcons.arrowRight, onTap: onAction!),
         ],
       ],

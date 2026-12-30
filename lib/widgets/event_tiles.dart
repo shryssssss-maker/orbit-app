@@ -30,7 +30,7 @@ class MetaLine extends StatelessWidget {
   Widget build(BuildContext context) => Text.rich(
     TextSpan(children: [
       for (final (i, (icon, text)) in parts.indexed) ...[
-        if (i > 0) const TextSpan(text: '\u2009 · \u2009'),
+        if (i > 0) TextSpan(text: '\u2009 · \u2009'),
         WidgetSpan(
           alignment: PlaceholderAlignment.middle,
           child: Padding(
@@ -84,7 +84,7 @@ class _FlamePainter extends CustomPainter {
       Path()
         ..moveTo(12.8, 1.4)
         ..cubicTo(13.2, 5.4, 19.8, 8.6, 19.8, 15)
-        ..arcToPoint(const Offset(4.2, 15), radius: const Radius.circular(7.8))
+        ..arcToPoint(Offset(4.2, 15), radius: Radius.circular(7.8))
         ..cubicTo(4.2, 11.6, 5.9, 9.4, 7.4, 7.5)
         ..cubicTo(7.8, 9, 8.6, 9.9, 9.7, 10.2)
         ..cubicTo(9.4, 7, 10.6, 3.6, 12.8, 1.4)
@@ -125,12 +125,12 @@ class EventRow extends ConsumerWidget {
             shape: squircle(OrbitRadius.card, side: boxed ? hairline : BorderSide.none)),
           child: Padding(
             padding: boxed
-                ? const EdgeInsets.all(12)
-                : const EdgeInsets.symmetric(horizontal: OrbitSpace.edge, vertical: 8),
+                ? EdgeInsets.all(12)
+                : EdgeInsets.symmetric(horizontal: OrbitSpace.edge, vertical: 8),
             child: Row(
               children: [
                 SizedBox.square(dimension: OrbitSpace.thumb, child: art),
-                const SizedBox(width: 12),
+                SizedBox(width: 12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -148,12 +148,12 @@ class EventRow extends ConsumerWidget {
                       ])),
                       ]),
                       if (club != null && showHost) ...[
-                        const SizedBox(height: 6),
+                        SizedBox(height: 6),
                         Row(
                           children: [
                             ClipOval(child: SizedBox.square(
                               dimension: 16, child: ClubArt(club))),
-                            const SizedBox(width: 6),
+                            SizedBox(width: 6),
                             Flexible(child: Text(club.name, style: OrbitText.meta,
                               maxLines: 1, overflow: TextOverflow.ellipsis)),
                           ],
@@ -193,10 +193,10 @@ class EventPoster extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(width: 216, height: 216, child: art),
-              const SizedBox(height: 10),
+              SizedBox(height: 10),
               Text(event.title, style: OrbitText.row,
                 maxLines: 1, overflow: TextOverflow.ellipsis),
-              const SizedBox(height: 3),
+              SizedBox(height: 3),
               MetaLine([
                 (OrbitIcons.date, whenLabel(event, now)),
                 (OrbitIcons.going, event.goingLabel),
@@ -221,11 +221,11 @@ class ClubRow extends StatelessWidget {
     label: '${club.name}, ${club.members} members',
     page: (_) => ClubPage(club: club),
     builder: (context, art) => OrbitCard(
-      padding: const EdgeInsets.fromLTRB(12, 11, 14, 11),
+      padding: EdgeInsets.fromLTRB(12, 11, 14, 11),
       child: Row(
         children: [
           SizedBox.square(dimension: 54, child: art),
-          const SizedBox(width: 12),
+          SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -240,7 +240,7 @@ class ClubRow extends StatelessWidget {
                     ],
                   ],
                 ),
-                const SizedBox(height: 4),
+                SizedBox(height: 4),
                 Text(caption ?? '${club.category} · ${club.members} members',
                   style: OrbitText.meta, maxLines: 1, overflow: TextOverflow.ellipsis),
               ],

@@ -35,11 +35,11 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     final q = _text.text.trim().toLowerCase();
     bool hit(List<String> fields) => fields.any((f) => f.toLowerCase().contains(q));
     final events = q.isEmpty
-        ? const <OrbitEvent>[]
+        ? <OrbitEvent>[]
         : ref.watch(eventsProvider)
             .where((e) => hit([e.title, e.venue, e.interest.label])).toList();
     final clubs = q.isEmpty
-        ? const <Club>[]
+        ? <Club>[]
         : ref.watch(clubsProvider)
             .where((c) => hit([c.name, c.handle, c.category])).toList();
 
@@ -50,12 +50,12 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(12, 0, 12, 16),
+          padding: EdgeInsets.fromLTRB(12, 0, 12, 16),
           child: Text('Search', style: OrbitText.display),
         ),
         Container(
           height: 52,
-          padding: const EdgeInsets.only(left: 16, right: 6),
+          padding: EdgeInsets.only(left: 16, right: 6),
           decoration: ShapeDecoration(
             color: OrbitColors.surface,
             shape: squircle(OrbitRadius.button, side: hairline)),
@@ -82,16 +82,16 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
             ],
           ),
         ),
-        const SizedBox(height: 14),
+        SizedBox(height: 14),
         if (q.isEmpty)
           for (final i in Interest.values)
             Padding(
-              padding: const EdgeInsets.only(bottom: 8),
+              padding: EdgeInsets.only(bottom: 8),
               child: Pressable(
                 scale: 0.98,
                 onTap: () => _fill(i.label),
                 child: OrbitCard(
-                  padding: const EdgeInsets.fromLTRB(12, 11, 14, 11),
+                  padding: EdgeInsets.fromLTRB(12, 11, 14, 11),
                   child: Row(
                     children: [
                       Container(
@@ -100,7 +100,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                           color: OrbitColors.page, shape: squircle(17, side: hairline)),
                         child: Icon(i.icon, size: 24, color: OrbitColors.text),
                       ),
-                      const SizedBox(width: 12),
+                      SizedBox(width: 12),
                       Expanded(child: Text(i.label, style: OrbitText.row)),
                       Icon(LucideIcons.chevronRight, size: 18, color: OrbitColors.text3),
                     ],
@@ -112,11 +112,11 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
           EmptyNote(title: 'Nothing found for "${_text.text.trim()}"'),
         for (final c in clubs)
           Padding(
-            padding: const EdgeInsets.only(bottom: 8),
+            padding: EdgeInsets.only(bottom: 8),
             child: ClubRow(c, key: ValueKey(c.id))),
         for (final e in events)
           Padding(
-            padding: const EdgeInsets.only(bottom: 8),
+            padding: EdgeInsets.only(bottom: 8),
             child: EventRow(e, boxed: true, key: ValueKey(e.id))),
       ],
     );

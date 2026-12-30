@@ -22,14 +22,14 @@ class PlacesScreen extends ConsumerWidget {
       padding: EdgeInsets.only(top: MediaQuery.paddingOf(context).top + 14, bottom: 32),
       children: [
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
+          padding: EdgeInsets.symmetric(horizontal: 20),
           child: Text('Places', style: OrbitText.display),
         ),
         for (final MapEntry(key: venue, value: events) in places.entries) ...[
           SectionTitle(venue),
           for (final e in events)
             Padding(
-              padding: const EdgeInsets.fromLTRB(
+              padding: EdgeInsets.fromLTRB(
                 OrbitSpace.card, 0, OrbitSpace.card, 8),
               child: EventRow(e, boxed: true, key: ValueKey(e.id))),
         ],

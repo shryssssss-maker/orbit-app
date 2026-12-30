@@ -172,7 +172,7 @@ class FlightScope extends InheritedWidget {
   static ScrollPhysics physicsOf(BuildContext context) {
     final scope = maybeOf(context);
     return scope == null
-        ? const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics())
+        ? BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics())
         : DismissScrollPhysics(scope.drag);
   }
 
@@ -195,7 +195,7 @@ class FlightArt extends StatelessWidget {
     final art = DecoratedBox(
       decoration: ShapeDecoration(
         shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(radius)),
-        shadows: const [_artShadow],
+        shadows: [_artShadow],
       ),
       child: ClipRSuperellipse(
         borderRadius: BorderRadius.circular(radius),
@@ -245,9 +245,9 @@ class CardRoute<T> extends PageRoute<T> {
   @override
   String? get barrierLabel => null;
   @override
-  Duration get transitionDuration => const Duration(milliseconds: 460);
+  Duration get transitionDuration => Duration(milliseconds: 460);
   @override
-  Duration get reverseTransitionDuration => const Duration(milliseconds: 400);
+  Duration get reverseTransitionDuration => Duration(milliseconds: 400);
 
   /// A spring that starts from the current value and speed, so the flight can
   /// be reversed at any moment without a jump.
@@ -264,7 +264,7 @@ class CardRoute<T> extends PageRoute<T> {
       forward ? 1 : 0,
       velocity,
       snapToEnd: true,
-      tolerance: const Tolerance(distance: 0.0008, velocity: 0.01),
+      tolerance: Tolerance(distance: 0.0008, velocity: 0.01),
     );
   }
 
@@ -362,7 +362,7 @@ class _CardFlightState extends State<_CardFlight>
       _settleFrom = o;
       _settle.animateWith(SpringSimulation(
         SpringDescription.withDurationAndBounce(
-          duration: const Duration(milliseconds: 380), bounce: 0.12),
+          duration: Duration(milliseconds: 380), bounce: 0.12),
         1, 0, 0,
         snapToEnd: true,
       ));

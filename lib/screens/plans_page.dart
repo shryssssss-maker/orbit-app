@@ -10,7 +10,7 @@ import '../widgets/controls.dart';
 import '../widgets/event_tiles.dart';
 
 void openPlans(BuildContext context) => Navigator.of(context)
-    .push(CupertinoPageRoute<void>(builder: (_) => const PlansPage()));
+    .push(CupertinoPageRoute<void>(builder: (_) => PlansPage()));
 
 /// Everything marked as interested, and the clubs you joined.
 class PlansPage extends ConsumerWidget {
@@ -32,7 +32,7 @@ class PlansPage extends ConsumerWidget {
             OrbitSpace.card, inset.top + 4, OrbitSpace.card, inset.bottom + 24),
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(12, 0, 12, 18),
+              padding: EdgeInsets.fromLTRB(12, 0, 12, 18),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -53,14 +53,14 @@ class PlansPage extends ConsumerWidget {
               ),
             ),
             if (events.isEmpty && clubs.isEmpty)
-              const EmptyNote(title: 'Events you star and clubs you join show up here'),
+              EmptyNote(title: 'Events you star and clubs you join show up here'),
             for (final e in events)
               Padding(
-                padding: const EdgeInsets.only(bottom: 8),
+                padding: EdgeInsets.only(bottom: 8),
                 child: EventRow(e, boxed: true, key: ValueKey(e.id))),
             for (final c in clubs)
               Padding(
-                padding: const EdgeInsets.only(bottom: 8),
+                padding: EdgeInsets.only(bottom: 8),
                 child: ClubRow(c, key: ValueKey(c.id))),
           ],
         ),

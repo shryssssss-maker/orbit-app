@@ -62,11 +62,11 @@ class DetailFrame extends StatelessWidget {
                             SizedBox(width: double.infinity, child: Center(
                               child: SizedBox.square(
                                 dimension: artSize, child: FlightArt(child: art)))),
-                            const SizedBox(height: 15),
+                            SizedBox(height: 15),
                             Text(title, style: OrbitText.title, textAlign: TextAlign.center),
-                            const SizedBox(height: 10),
+                            SizedBox(height: 10),
                             subtitle,
-                            const SizedBox(height: 18),
+                            SizedBox(height: 18),
                           ],
                         ),
                       ),

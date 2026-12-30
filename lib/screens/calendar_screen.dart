@@ -53,7 +53,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen>
     setState(() => _day = day);
     if (near) {
       _pages.animateToPage(page,
-        duration: const Duration(milliseconds: 380), curve: Curves.easeOutQuint);
+        duration: Duration(milliseconds: 380), curve: Curves.easeOutQuint);
     } else {
       _pages.jumpToPage(page);
     }
@@ -62,7 +62,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen>
   void _springMonth(double target, [double velocity = 0]) {
     if (target != _month.value.roundToDouble()) HapticFeedback.selectionClick();
     _month.animateWith(SpringSimulation(
-      SpringDescription.withDurationAndBounce(duration: const Duration(milliseconds: 420)),
+      SpringDescription.withDurationAndBounce(duration: Duration(milliseconds: 420)),
       _month.value, target, velocity, snapToEnd: true));
   }
 
@@ -84,7 +84,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen>
             _springMonth(0);
           },
         ),
-        const SizedBox(height: 20),
+        SizedBox(height: 20),
         _MonthStrip(
           day: _day,
           events: all,
@@ -92,10 +92,10 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen>
           rowHeight: _rowHeight,
           onPick: _goTo,
         ),
-        const SizedBox(height: 12),
+        SizedBox(height: 12),
         Expanded(
           child: ClipRSuperellipse(
-            borderRadius: const BorderRadius.vertical(
+            borderRadius: BorderRadius.vertical(
               top: Radius.circular(OrbitRadius.panel)),
             child: ColoredBox(
               color: OrbitColors.surface,
@@ -113,22 +113,22 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen>
                     },
                     child: Column(
                       children: [
-                        const SizedBox(height: 12),
+                        SizedBox(height: 12),
                         Semantics(
                           button: true,
                           label: 'Show month',
                           child: Container(
                             width: 40, height: 4,
-                            decoration: const ShapeDecoration(
+                            decoration: ShapeDecoration(
                               color: OrbitColors.grabber, shape: StadiumBorder()),
                           ),
                         ),
-                        const SizedBox(height: 8),
+                        SizedBox(height: 8),
                         _DayTitle(day: _day, onStep: (n) => _goTo(addDays(_day, n))),
                       ],
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  SizedBox(height: 8),
                   _filters(all),
                   Expanded(
                     child: PageView.builder(
@@ -160,7 +160,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen>
       height: 32,
       child: ListView(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: OrbitSpace.edge),
+        padding: EdgeInsets.symmetric(horizontal: OrbitSpace.edge),
         children: [
           OrbitChip(
             label: 'Free',
@@ -169,7 +169,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen>
             onTap: () => setState(() => _freeOnly = !_freeOnly),
           ),
           for (final i in Interest.values) ...[
-            const SizedBox(width: 6),
+            SizedBox(width: 6),
             OrbitChip(
               label: i.label,
               icon: i.icon,
@@ -199,7 +199,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen>
       );
     }
     return ListView.builder(
-      padding: const EdgeInsets.only(top: 12, bottom: 28),
+      padding: EdgeInsets.only(top: 12, bottom: 28),
       itemCount: here.length,
       itemBuilder: (context, i) => EventRow(
         here[i],
@@ -216,23 +216,23 @@ class _Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(horizontal: OrbitSpace.edge),
+    padding: EdgeInsets.symmetric(horizontal: OrbitSpace.edge),
     child: Row(
       children: [
-        const PlaceTile(size: 40),
-        const SizedBox(width: 11),
+        PlaceTile(size: 40),
+        SizedBox(width: 11),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text('MUJ', style: OrbitText.row.copyWith(fontSize: 16, height: 1.2)),
-              const SizedBox(height: 1),
+              SizedBox(height: 1),
               Text('Jaipur, RJ', style: OrbitText.meta),
             ],
           ),
         ),
         RoundIcon(icon: LucideIcons.calendarDays, label: 'Go to today', onTap: onToday),
-        const SizedBox(width: 8),
+        SizedBox(width: 8),
         Pressable(
           label: 'Your plans',
           scale: 0.9,
@@ -258,13 +258,13 @@ class _DayTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(horizontal: 14),
+    padding: EdgeInsets.symmetric(horizontal: 14),
     child: Row(
       children: [
         _arrow(LucideIcons.chevronLeft, 'Previous day', -1),
         Expanded(
           child: AnimatedSwitcher(
-            duration: const Duration(milliseconds: 200),
+            duration: Duration(milliseconds: 200),
             child: FittedBox(
               key: ValueKey(day),
               fit: BoxFit.scaleDown,
@@ -311,7 +311,7 @@ class _MonthStrip extends StatelessWidget {
     final rows = daysBetween(start, last) ~/ 7 + 1;
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12),
+      padding: EdgeInsets.symmetric(horizontal: 12),
       child: Column(
         children: [
           AnimatedBuilder(
@@ -324,17 +324,17 @@ class _MonthStrip extends StatelessWidget {
               ),
             ),
             child: Padding(
-              padding: const EdgeInsets.only(bottom: 14),
+              padding: EdgeInsets.only(bottom: 14),
               child: Text(DateFormat('MMMM y').format(day), style: OrbitText.heading),
             ),
           ),
           Row(
             children: [
-              for (final d in const ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'])
+              for (final d in ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'])
                 Expanded(child: Center(child: Text(d, style: OrbitText.meta))),
             ],
           ),
-          const SizedBox(height: 6),
+          SizedBox(height: 6),
           GestureDetector(
             onHorizontalDragEnd: (d) {
               final v = d.primaryVelocity ?? 0;
@@ -402,10 +402,10 @@ class _MonthStrip extends StatelessWidget {
                     borderRadius: BorderRadius.circular(15),
                     child: EventArt(highlight)),
                 SingleMotionBuilder(
-                  motion: const CupertinoMotion.snappy(),
+                  motion: CupertinoMotion.snappy(),
                   value: selected ? 1 : 0,
                   builder: (context, v, child) => v < 0.02
-                      ? const SizedBox()
+                      ? SizedBox()
                       : Transform.scale(scale: math.max(0, 0.6 + 0.4 * v),
                           child: Opacity(opacity: v.clamp(0, 1), child: child)),
                   child: DecoratedBox(

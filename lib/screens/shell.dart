@@ -133,11 +133,11 @@ class _TabLayer extends StatelessWidget {
       excluding: !active,
       child: AnimatedOpacity(
         opacity: active ? 1 : 0,
-        duration: const Duration(milliseconds: 190),
+        duration: Duration(milliseconds: 190),
         curve: Curves.easeOut,
         child: AnimatedScale(
           scale: active ? 1 : 0.985,
-          duration: const Duration(milliseconds: 260),
+          duration: Duration(milliseconds: 260),
           curve: Curves.easeOutCubic,
           child: TickerMode(enabled: active, child: child),
         ),

@@ -12,7 +12,7 @@ class SectionTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(20, 24, 20, 12),
+    padding: EdgeInsets.fromLTRB(20, 24, 20, 12),
     child: Text(text, style: OrbitText.heading),
   );
 }
@@ -30,19 +30,19 @@ class ExploreScreen extends ConsumerWidget {
       padding: EdgeInsets.only(top: MediaQuery.paddingOf(context).top + 14, bottom: 32),
       children: [
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
+          padding: EdgeInsets.symmetric(horizontal: 20),
           child: Text('Explore', style: OrbitText.display),
         ),
-        const SectionTitle('Trending at MUJ'),
+        SectionTitle('Trending at MUJ'),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(horizontal: 20),
+          padding: EdgeInsets.symmetric(horizontal: 20),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               for (final e in trending.take(6))
                 Padding(
-                  padding: const EdgeInsets.only(right: 12),
+                  padding: EdgeInsets.only(right: 12),
                   child: EventPoster(e, key: ValueKey(e.id))),
             ],
           ),
@@ -56,7 +56,7 @@ class ExploreScreen extends ConsumerWidget {
           SectionTitle(title),
           for (final c in clubs.where((c) => c.official == official))
             Padding(
-              padding: const EdgeInsets.fromLTRB(
+              padding: EdgeInsets.fromLTRB(
                 OrbitSpace.card, 0, OrbitSpace.card, 8),
               child: ClubRow(c, key: ValueKey(c.id))),
         ],

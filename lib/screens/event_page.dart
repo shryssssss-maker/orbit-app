@@ -65,7 +65,7 @@ class EventPage extends ConsumerWidget {
               onTap: () => ref.read(interestedProvider.notifier).toggle(event.id),
             ),
           ),
-          const SizedBox(width: 8),
+          SizedBox(width: 8),
           Pressable(
             label: 'Share',
             onTap: share,
@@ -82,14 +82,14 @@ class EventPage extends ConsumerWidget {
       children: [
         if (club != null) ...[
           ClubRow(club, caption: 'Hosting this event'),
-          const SizedBox(height: 8),
+          SizedBox(height: 8),
         ],
         Pressable(
           scale: 0.98,
           label: 'Directions to ${event.venue}',
           onTap: _directions,
           child: OrbitCard(
-            padding: const EdgeInsets.fromLTRB(12, 11, 12, 11),
+            padding: EdgeInsets.fromLTRB(12, 11, 12, 11),
             child: Row(
               children: [
                 PlaceTile(size: 54),
@@ -99,7 +99,7 @@ class EventPage extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(event.venue, style: OrbitText.row),
-                      const SizedBox(height: 4),
+                      SizedBox(height: 4),
                       Text('Jaipur', style: OrbitText.meta),
                     ],
                   ),
@@ -115,15 +115,15 @@ class EventPage extends ConsumerWidget {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(12, 20, 12, 0),
+          padding: EdgeInsets.fromLTRB(12, 20, 12, 0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text('Details', style: OrbitText.heading),
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
               Text(event.about, style: OrbitText.body),
               if (event.spotsLeft != null) ...[
-                const SizedBox(height: 12),
+                SizedBox(height: 12),
                 Text('${event.spotsLeft} spots left',
                   style: OrbitText.label.copyWith(
                     color: event.fewLeft ? Palette.warning : OrbitColors.text2)),
@@ -154,7 +154,7 @@ class _InterestedButton extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           SingleMotionBuilder(
-            motion: const CupertinoMotion.bouncy(),
+            motion: CupertinoMotion.bouncy(),
             value: on ? 1 : 0,
             builder: (context, v, _) => Transform.rotate(
               angle: v * 1.2566,
@@ -167,7 +167,7 @@ class _InterestedButton extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(width: 9),
+          SizedBox(width: 9),
           Flexible(
             child: Text(on ? "You're interested" : 'Interested',
               maxLines: 1, overflow: TextOverflow.ellipsis,

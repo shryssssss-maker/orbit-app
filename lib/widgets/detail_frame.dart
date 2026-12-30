@@ -88,14 +88,14 @@ class DetailFrame extends StatelessWidget {
                   RoundIcon(
                     icon: LucideIcons.arrowLeft,
                     label: 'Back',
-                    color: const Color(0xC7FFFFFF),
+                    color: OrbitColors.surface.withValues(alpha: 0.82),
                     onTap: () => Navigator.of(context).maybePop(),
                   ),
                   Builder(
                     builder: (anchor) => RoundIcon(
                       icon: LucideIcons.ellipsis,
                       label: 'More',
-                      color: const Color(0xC7FFFFFF),
+                      color: OrbitColors.surface.withValues(alpha: 0.82),
                       onTap: () => showOrbitMenu(anchor, menu),
                     ),
                   ),

@@ -88,21 +88,22 @@ abstract final class OrbitSpace {
   static const thumb = 72.0;
 }
 
-const darkStatusIcons = SystemUiOverlayStyle(
-  statusBarColor: Color(0x00000000),
-  statusBarIconBrightness: Brightness.dark,
-  statusBarBrightness: Brightness.light,
-  systemNavigationBarColor: OrbitColors.shell,
+SystemUiOverlayStyle _icons({required bool light}) => SystemUiOverlayStyle(
+  statusBarColor: const Color(0x00000000),
+  statusBarIconBrightness: light ? Brightness.light : Brightness.dark,
+  statusBarBrightness: light ? Brightness.dark : Brightness.light,
+  systemNavigationBarColor: const Color(0x00000000),
+  systemNavigationBarContrastEnforced: false,
   systemNavigationBarIconBrightness: Brightness.light,
 );
 
-const lightStatusIcons = SystemUiOverlayStyle(
-  statusBarColor: Color(0x00000000),
-  statusBarIconBrightness: Brightness.light,
-  statusBarBrightness: Brightness.dark,
-  systemNavigationBarColor: OrbitColors.cream,
-  systemNavigationBarIconBrightness: Brightness.dark,
-);
+SystemUiOverlayStyle get lightStatusIcons => _icons(light: true);
+
+/// Icons that suit the page background in the current mode.
+SystemUiOverlayStyle get pageStatusIcons => _icons(light: OrbitColors.dark.value);
+
+/// A thin line instead of a shadow is what separates layers here.
+BorderSide get hairline => BorderSide(color: OrbitColors.line);
 
 ThemeData orbitTheme() => ThemeData(
   fontFamily: 'Inter',

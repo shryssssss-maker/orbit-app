@@ -52,6 +52,10 @@ abstract final class OrbitRadius {
   static const art = 20.0;
   static const hero = 30.0;
   static const button = 18.0;
+  static const control = 10.0;
+  static const tile = 9.0;
+  static const small = 8.0;
+  static const tiny = 4.0;
 }
 
 abstract final class OrbitSpace {

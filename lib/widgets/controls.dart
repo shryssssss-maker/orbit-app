@@ -46,7 +46,7 @@ class RoundIcon extends StatelessWidget {
       child: Center(
         child: Container(
           width: size, height: size,
-          decoration: ShapeDecoration(color: color, shape: squircle(15)),
+          decoration: ShapeDecoration(color: color, shape: squircle(OrbitRadius.control)),
           child: Icon(icon, size: 20, color: OrbitColors.ink),
         ),
       ),

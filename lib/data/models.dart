@@ -15,3 +15,24 @@ enum Interest {
   final IconData icon;
   final Color color;
 }
+
+@immutable
+class Club {
+  const Club({
+    required this.id,
+    required this.name,
+    required this.handle,
+    required this.category,
+    required this.members,
+    required this.about,
+    required this.tint,
+    this.official = false,
+    this.image,
+  });
+
+  final String id, name, handle, category, about;
+  final int members;
+  final Color tint;
+  final bool official;
+  final String? image;
+}

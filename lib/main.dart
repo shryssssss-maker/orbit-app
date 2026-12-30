@@ -21,7 +21,7 @@ class OrbitApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-    title: 'Orbit',
+    title: 'Orbit Rect',
     debugShowCheckedModeBanner: false,
     theme: orbitTheme(),
     scrollBehavior: const _OrbitScroll(),

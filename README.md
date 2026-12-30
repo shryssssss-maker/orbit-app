@@ -7,6 +7,16 @@ Android and iOS.
 The app currently runs on sample events. See [docs/PLAN.md](docs/PLAN.md) for
 decisions and the order of work.
 
+## Versions
+
+| Branch | What it is |
+| --- | --- |
+| `main` | Orbit, the original design. Work happens here. |
+| `orbit-alt` | Orbit Alt: ink, paper and volt colours, with dark and light modes. |
+| `orbit-rect` | Orbit Rect: the original with squarer, softened corners. |
+
+Each has its own app id, so all three can be installed side by side.
+
 ## Run it
 
 Needs Flutter 3.50.4, JDK 17 and the Android SDK.
